@@ -1,0 +1,6 @@
+{
+  "name": "MTSL – Mutemba Transportes e Serviços, Lda.",
+  "description": "Transporte de pessoas e bens em Moçambique e além-fronteiras, aluguer de viaturas em Maputo, maquinaria pesada, limpeza e manutenção de edifícios.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

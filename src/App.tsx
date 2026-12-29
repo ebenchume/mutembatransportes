@@ -1,0 +1,537 @@
+import { useMemo, useState } from 'react';
+import { ArrowRight, Maximize2, MessageCircle } from 'lucide-react';
+import {
+  CLEANING_SERVICES,
+  CORE_VALUES,
+  FLEET_CATEGORIES,
+  FLEET_ITEMS,
+  MACHINERY_ITEMS,
+  MEDIA_ASSETS,
+  MTSL_CONTACT,
+  NAV_LINKS,
+  TRANSPORT_SERVICES,
+  type FleetCategory,
+  type GalleryItem,
+} from './data/mtslData';
+import { BrandMark } from './components/BrandMark';
+import { ContactSection } from './components/ContactSection';
+import { EquipmentArtwork } from './components/EquipmentArtwork';
+import { Header } from './components/Header';
+import { Lightbox } from './components/Lightbox';
+import { PricingSection } from './components/PricingSection';
+import { QuoteFormSection, type QuotePrefill } from './components/QuoteFormSection';
+
+export default function App() {
+  const [fleetFilter, setFleetFilter] = useState<FleetCategory>('Todos');
+  const [lightboxState, setLightboxState] = useState<{
+    items: GalleryItem[];
+    index: number;
+  } | null>(null);
+  const [quotePrefill, setQuotePrefill] = useState<QuotePrefill | null>(null);
+
+  const filteredFleet = useMemo(() => {
+    if (fleetFilter === 'Todos') return FLEET_ITEMS;
+    return FLEET_ITEMS.filter((item) => item.category === fleetFilter);
+  }, [fleetFilter]);
+
+  const scrollToQuote = (prefill?: Partial<QuotePrefill>) => {
+    if (prefill) {
+      setQuotePrefill({ ...prefill, timestamp: Date.now() });
+    }
+    const target = document.getElementById('cotacao');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const whatsappDirectUrl = `https://wa.me/${MTSL_CONTACT.phonePrimaryRaw}?text=${encodeURIComponent(
+    'Olá MTSL, gostaria de obter mais informações sobre os vossos serviços.'
+  )}`;
+
+  const handleSelectPriceVehicle = (vehicleOption: string, periodLabel: string) => {
+    scrollToQuote({
+      service: 'Aluguer de viaturas',
+      vehicle: vehicleOption,
+      notes: `Interesse na modalidade: ${periodLabel}.`,
+    });
+  };
+
+  const handleQuoteFromLightbox = (itemTitle: string) => {
+    scrollToQuote({
+      notes: `Pedido de cotação referente a: ${itemTitle}.`,
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-white text-slate-900">
+      <Header onRequestQuote={() => scrollToQuote()} />
+
+      <main className="pt-16">
+        {/* 2. INÍCIO (HERO) */}
+        <section id="inicio" className="relative isolate overflow-hidden bg-[#0F2D59]">
+          <img
+            src={MEDIA_ASSETS.heroCoach}
+            alt="Autocarro executivo branco da frota MTSL"
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          {/* Measured contrast scrim for WCAG AA legibility */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#0A1E3D]/92 via-[#0F2D59]/80 to-[#0B7A85]/45"
+          />
+
+          <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-36">
+            <div className="max-w-2xl">
+              <p className="text-sm font-medium tracking-wide text-white/85">
+                {MTSL_CONTACT.companyFull}
+              </p>
+
+              <h1 className="mt-4 text-[clamp(2.1rem,4.5vw,3.6rem)] font-bold leading-[1.1] tracking-tight text-white">
+                Transporte de pessoas e bens em Moçambique e além-fronteiras
+              </h1>
+
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
+                {MTSL_CONTACT.slogan}
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <button
+                  type="button"
+                  onClick={() => scrollToQuote()}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-[#C81E2B] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#A51621] whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2D59]"
+                >
+                  Pedir Cotação
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                <a
+                  href={whatsappDirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-white/60 bg-white/10 px-6 py-3 text-base font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  Falar no WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. SOBRE NÓS */}
+        <section id="sobre" className="bg-white py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-14">
+              <div className="flex flex-col justify-center lg:col-span-6">
+                <p className="text-sm font-semibold text-[#0B7A85]">Sobre nós</p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] sm:text-4xl">
+                  Mobilidade, logística e serviços gerais com sede em Maputo
+                </h2>
+                <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
+                  A <strong className="font-semibold text-[#0F2D59]">MTSL – Mutemba Transportes e Serviços, Lda.</strong>{' '}
+                  dedica-se ao aluguer de diversos tipos de meios de transporte e ao transporte
+                  de bens e pessoas, em todo o território nacional e internacional.
+                </p>
+                <p className="mt-4 text-base leading-relaxed text-slate-600">
+                  Presta também serviços de limpeza, manutenção de edifícios, fumigação,
+                  desratização e desinfecção, assegurando soluções completas para empresas,
+                  instituições e particulares a partir da sua sede em Maputo.
+                </p>
+                <p className="mt-6 text-sm font-medium text-slate-500">
+                  Maputo, Moçambique
+                  <span aria-hidden="true"> · </span>
+                  Atuação nacional e internacional
+                </p>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="overflow-hidden rounded-lg bg-slate-100 h-full">
+                  <img
+                    src={MEDIA_ASSETS.suvPickup}
+                    alt="Pick-up 4x4 de cabine dupla e SUV executivo disponíveis para aluguer em Maputo"
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="aspect-[4/3] h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. VALORES */}
+        <section className="border-t border-slate-200 bg-slate-50 py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold text-[#0B7A85]">Os nossos valores</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0F2D59] sm:text-3xl">
+                Princípios que orientam cada operação
+              </h2>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 border-t border-slate-200 pt-8 sm:grid-cols-2 lg:grid-cols-5">
+              {CORE_VALUES.map((value) => (
+                <div key={value.index}>
+                  <p className="text-sm font-semibold text-[#C81E2B] tabular-nums">
+                    {value.index}.
+                  </p>
+                  <h3 className="mt-1.5 text-lg font-bold text-[#0F2D59]">{value.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {value.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. SERVIÇOS DE TRANSPORTE */}
+        <section id="servicos" className="border-t border-slate-200 bg-white py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold text-[#0B7A85]">Serviços de transporte</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] sm:text-4xl">
+                Soluções de transporte de pessoas, carga e apoio operacional
+              </h2>
+              <p className="mt-3 text-base text-slate-600">
+                Meios adequados para deslocações urbanas, interprovinciais, eventos, projectos
+                industriais e rotas além-fronteiras.
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {TRANSPORT_SERVICES.map((service) => (
+                <article
+                  key={service.title}
+                  className="flex h-full flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 transition-colors hover:border-[#0B7A85]/50"
+                >
+                  <div>
+                    <p className="text-xs font-medium text-[#0B7A85]">{service.meta}</p>
+                    <h3 className="mt-2 text-lg font-bold text-[#0F2D59]">{service.title}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                      {service.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. LIMPEZA E MANUTENÇÃO */}
+        <section className="border-t border-slate-200 bg-slate-50 py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+              <div className="lg:col-span-5">
+                <p className="text-sm font-semibold text-[#0B7A85]">Limpeza e manutenção</p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] sm:text-4xl">
+                  Conservação de edifícios e serviços de higiene
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-slate-600">
+                  Apoiamos empresas, condomínios e instalações industriais na preservação diária
+                  dos seus espaços, com equipas dedicadas e controlo rigoroso de higiene.
+                </p>
+
+                <div className="mt-8 overflow-hidden rounded-lg bg-slate-200">
+                  <img
+                    src={MEDIA_ASSETS.cleaning}
+                    alt="Equipa profissional de limpeza e manutenção de edifícios da MTSL"
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+                {CLEANING_SERVICES.map((service) => (
+                  <article
+                    key={service.title}
+                    className="rounded-lg border border-slate-200 bg-white p-5 transition-colors hover:border-[#0B7A85]/50"
+                  >
+                    <h3 className="text-base font-bold text-[#0F2D59]">{service.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      {service.description}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. FROTA DISPONÍVEL */}
+        <section id="frota" className="border-t border-slate-200 bg-white py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-sm font-semibold text-[#0B7A85]">Frota disponível</p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] sm:text-4xl">
+                  Explore as nossas categorias de viaturas
+                </h2>
+                <p className="mt-3 text-base text-slate-600">
+                  Filtre por tipologia e clique em qualquer viatura para ampliar os detalhes.
+                </p>
+              </div>
+
+              {/* Filter controls */}
+              <div
+                className="flex flex-wrap gap-1.5 rounded-lg border border-slate-200 bg-slate-50 p-1"
+                role="tablist"
+                aria-label="Filtrar frota por categoria"
+              >
+                {FLEET_CATEGORIES.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={fleetFilter === category}
+                    onClick={() => setFleetFilter(category)}
+                    className={`min-h-[38px] rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A85] ${
+                      fleetFilter === category
+                        ? 'bg-[#0F2D59] text-white'
+                        : 'text-slate-700 hover:bg-white hover:text-[#0F2D59]'
+                    }`}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {filteredFleet.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setLightboxState({ items: filteredFleet, index: idx })}
+                  className="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-left transition-colors hover:border-[#0B7A85] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A85]"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        style={{ objectPosition: item.imagePosition ?? 'center center' }}
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <EquipmentArtwork kind={item.artwork ?? 'sedan'} title={item.title} />
+                    )}
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-md bg-white/90 text-[#0F2D59] opacity-90 shadow-sm transition-opacity group-hover:opacity-100"
+                    >
+                      <Maximize2 className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <div className="p-4">
+                    <p className="text-xs font-medium text-[#0B7A85]">
+                      {item.category}
+                      <span aria-hidden="true"> · </span>
+                      {item.subtitle}
+                    </p>
+                    <h3 className="mt-1 text-base font-bold text-[#0F2D59] group-hover:text-[#0B7A85] transition-colors">
+                      {item.title}
+                    </h3>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 8. MÁQUINAS DE CONSTRUÇÃO CIVIL E MINERAÇÃO */}
+        <section id="maquinas" className="border-t border-slate-200 bg-slate-50 py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold text-[#0B7A85]">
+                Maquinaria de construção civil e mineração
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] sm:text-4xl">
+                Equipamento pesado para obras e projectos mineiros
+              </h2>
+              <p className="mt-3 text-base text-slate-600">
+                Clique em cada equipamento para consultar a descrição técnica e solicitar cotação.
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {MACHINERY_ITEMS.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setLightboxState({ items: MACHINERY_ITEMS, index: idx })}
+                  className="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-left transition-colors hover:border-[#0B7A85] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A85]"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0F2D59]">
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        style={{ objectPosition: item.imagePosition ?? 'center center' }}
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <EquipmentArtwork kind={item.artwork ?? 'excavator'} title={item.title} />
+                    )}
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-md bg-white/90 text-[#0F2D59] opacity-90 shadow-sm transition-opacity group-hover:opacity-100"
+                    >
+                      <Maximize2 className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <div className="p-5">
+                    <p className="text-xs font-medium text-[#0B7A85]">
+                      {item.category}
+                      <span aria-hidden="true"> · </span>
+                      {item.subtitle}
+                    </p>
+                    <h3 className="mt-1 text-lg font-bold text-[#0F2D59] group-hover:text-[#0B7A85] transition-colors">
+                      {item.title}
+                    </h3>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 9. COMPROMISSO */}
+        <section className="bg-[#0F2D59] py-16 text-white sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-5">
+                <p className="text-sm font-medium text-[#5DD3DF]">O nosso compromisso</p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                  Serviço eficiente, seguro, pontual e responsável
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-2 gap-6 border-t border-white/15 pt-6 sm:grid-cols-4 lg:col-span-7 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+                {[
+                  { label: 'Eficiente', desc: 'Planeamento adaptado a cada operação' },
+                  { label: 'Seguro', desc: 'Rigor nas viaturas e nos procedimentos' },
+                  { label: 'Pontual', desc: 'Respeito pelos horários acordados' },
+                  { label: 'Responsável', desc: 'Seriedade em todo o percurso' },
+                ].map((pillar) => (
+                  <div key={pillar.label}>
+                    <h3 className="text-lg font-bold text-white">{pillar.label}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-white/75">{pillar.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 10. TABELA DE PREÇOS */}
+        <PricingSection onSelectVehicleForQuote={handleSelectPriceVehicle} />
+
+        {/* 11. FORMULÁRIO DE COTAÇÃO */}
+        <QuoteFormSection prefill={quotePrefill} />
+
+        {/* 12. CONTACTOS E MAPA */}
+        <ContactSection />
+      </main>
+
+      {/* 13. RODAPÉ */}
+      <footer className="border-t border-slate-200 bg-[#0A1E3D] text-white">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <BrandMark inverted />
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/75">
+                {MTSL_CONTACT.companyFull}
+              </p>
+              <p className="mt-2 text-sm text-white/65">{MTSL_CONTACT.slogan}</p>
+            </div>
+
+            <div className="md:col-span-4">
+              <h3 className="text-sm font-semibold text-white">Ligações rápidas</h3>
+              <ul className="mt-3 grid grid-cols-2 gap-2 text-sm text-white/75">
+                {NAV_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} className="hover:text-white transition-colors">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a href="#cotacao" className="hover:text-white transition-colors">
+                    Pedir Cotação
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-3">
+              <h3 className="text-sm font-semibold text-white">Contactos</h3>
+              <ul className="mt-3 space-y-1.5 text-sm text-white/75 tabular-nums">
+                <li>
+                  <a
+                    href={`tel:+${MTSL_CONTACT.phonePrimaryRaw}`}
+                    className="hover:text-white transition-colors"
+                  >
+                    {MTSL_CONTACT.phonePrimary}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`tel:+${MTSL_CONTACT.phoneSecondaryRaw}`}
+                    className="hover:text-white transition-colors"
+                  >
+                    {MTSL_CONTACT.phoneSecondary}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${MTSL_CONTACT.email}`}
+                    className="hover:text-white transition-colors break-all"
+                  >
+                    {MTSL_CONTACT.email}
+                  </a>
+                </li>
+                <li className="pt-1 text-white/65">{MTSL_CONTACT.address}</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
+            <p>© MTSL – Mutemba Transportes e Serviços, Lda.</p>
+            <p>Desenvolvido por echpro, ei.</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* Botão flutuante de WhatsApp (+258 84 66 89 525) */}
+      <a
+        href={whatsappDirectUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Falar no WhatsApp: ${MTSL_CONTACT.phonePrimary}`}
+        className="fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0B7A85] text-white shadow-lg transition-transform duration-200 hover:scale-105 hover:bg-[#085E67] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A85] focus-visible:ring-offset-2 sm:h-13 sm:w-auto sm:gap-2 sm:rounded-full sm:px-5"
+      >
+        <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span className="hidden text-sm font-semibold sm:inline whitespace-nowrap">WhatsApp</span>
+      </a>
+
+      {/* Lightbox para ampliação da frota e maquinaria */}
+      <Lightbox
+        items={lightboxState?.items ?? []}
+        currentIndex={lightboxState?.index ?? null}
+        onClose={() => setLightboxState(null)}
+        onNavigate={(nextIndex) =>
+          setLightboxState((prev) => (prev ? { ...prev, index: nextIndex } : null))
+        }
+        onRequestQuoteFor={handleQuoteFromLightbox}
+      />
+    </div>
+  );
+}
