@@ -1,10 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle2, MessageCircle } from 'lucide-react';
-import {
-  MTSL_CONTACT,
-  QUOTE_SERVICE_OPTIONS,
-  QUOTE_VEHICLE_OPTIONS,
-} from '../data/mtslData';
+import { MTSL_CONTACT } from '../data/mtslData';
+import type { TranslationContent } from '../data/translations';
 
 export interface QuotePrefill {
   vehicle?: string;
@@ -14,6 +11,7 @@ export interface QuotePrefill {
 }
 
 interface QuoteFormSectionProps {
+  t: TranslationContent['quote'];
   prefill: QuotePrefill | null;
 }
 
@@ -30,23 +28,30 @@ interface FormState {
   observacoes: string;
 }
 
-const INITIAL_FORM: FormState = {
-  nome: '',
-  empresa: '',
-  telefone: '',
-  servico: QUOTE_SERVICE_OPTIONS[0],
-  viatura: QUOTE_VEHICLE_OPTIONS[0],
-  dataInicio: '',
-  dataFim: '',
-  partida: '',
-  destino: '',
-  observacoes: '',
-};
-
-export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+export function QuoteFormSection({ t, prefill }: QuoteFormSectionProps) {
+  const [form, setForm] = useState<FormState>({
+    nome: '',
+    empresa: '',
+    telefone: '',
+    servico: t.serviceOptions[0],
+    viatura: t.vehicleOptions[0],
+    dataInicio: '',
+    dataFim: '',
+    partida: '',
+    destino: '',
+    observacoes: '',
+  });
   const [error, setError] = useState<string | null>(null);
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+
+  // Sync select options cleanly when language changes
+  useEffect(() => {
+    setForm((prev) => ({
+      ...prev,
+      servico: t.serviceOptions.includes(prev.servico) ? prev.servico : t.serviceOptions[0],
+      viatura: t.vehicleOptions.includes(prev.viatura) ? prev.viatura : t.vehicleOptions[0],
+    }));
+  }, [t]);
 
   useEffect(() => {
     if (!prefill) return;
@@ -67,19 +72,21 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
 
   const buildWhatsAppMessage = (data: FormState) => {
     const linhas = [
-      'Olá MTSL, gostaria de solicitar uma cotação:',
+      t.waHeader,
       '',
-      `*Nome:* ${data.nome.trim()}`,
-      data.empresa.trim() ? `*Empresa:* ${data.empresa.trim()}` : null,
-      `*Telefone:* ${data.telefone.trim()}`,
-      `*Serviço:* ${data.servico}`,
-      `*Tipo de viatura/equipamento:* ${data.viatura}`,
+      `*${t.waName}:* ${data.nome.trim()}`,
+      data.empresa.trim() ? `*${t.waCompany}:* ${data.empresa.trim()}` : null,
+      `*${t.waPhone}:* ${data.telefone.trim()}`,
+      `*${t.waService}:* ${data.servico}`,
+      `*${t.waVehicle}:* ${data.viatura}`,
       data.dataInicio || data.dataFim
-        ? `*Datas:* ${data.dataInicio || 'A confirmar'}${data.dataFim ? ` até ${data.dataFim}` : ''}`
+        ? `*${t.waDates}:* ${data.dataInicio || t.waToConfirm}${
+            data.dataFim ? ` ${t.waUntil} ${data.dataFim}` : ''
+          }`
         : null,
-      data.partida.trim() ? `*Local de partida:* ${data.partida.trim()}` : null,
-      data.destino.trim() ? `*Destino:* ${data.destino.trim()}` : null,
-      data.observacoes.trim() ? `*Observações:* ${data.observacoes.trim()}` : null,
+      data.partida.trim() ? `*${t.waPickup}:* ${data.partida.trim()}` : null,
+      data.destino.trim() ? `*${t.waDestination}:* ${data.destino.trim()}` : null,
+      data.observacoes.trim() ? `*${t.waNotes}:* ${data.observacoes.trim()}` : null,
     ].filter(Boolean);
 
     return linhas.join('\n');
@@ -89,18 +96,18 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
     e.preventDefault();
 
     if (!form.nome.trim()) {
-      setError('Por favor, indique o seu nome completo.');
+      setError(t.errName);
       return;
     }
 
     const phoneDigits = form.telefone.replace(/\D/g, '');
     if (phoneDigits.length < 7) {
-      setError('Por favor, indique um número de telefone válido.');
+      setError(t.errPhone);
       return;
     }
 
     if (form.dataInicio && form.dataFim && form.dataFim < form.dataInicio) {
-      setError('A data de término não pode ser anterior à data de início.');
+      setError(t.errDates);
       return;
     }
 
@@ -108,7 +115,6 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
     const url = `https://wa.me/${MTSL_CONTACT.phonePrimaryRaw}?text=${encodeURIComponent(message)}`;
     setSubmittedUrl(url);
 
-    // Open WhatsApp safely via a transient anchor (works reliably without popup-blocker issues)
     const link = document.createElement('a');
     link.href = url;
     link.target = '_blank';
@@ -119,56 +125,59 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
   };
 
   const inputClass =
-    'mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[#0B7A85] focus:outline-none focus:ring-2 focus:ring-[#0B7A85]/20 min-h-[44px]';
+    'mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[#0B7A85] focus:outline-none focus:ring-2 focus:ring-[#0B7A85]/20 min-h-[44px] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500';
 
   return (
-    <section id="cotacao" className="border-t border-slate-200 bg-white py-16 sm:py-24">
+    <section
+      id="cotacao"
+      className="border-t border-slate-200 bg-white py-16 sm:py-24 dark:border-slate-800 dark:bg-slate-950"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left column context */}
           <div className="lg:col-span-4">
-            <p className="text-sm font-semibold text-[#0B7A85]">Pedido de cotação</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] sm:text-4xl">
-              Solicite uma proposta para a sua operação
+            <p className="text-sm font-semibold text-[#0B7A85] dark:text-[#66DCE8]">{t.kicker}</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] dark:text-white sm:text-4xl">
+              {t.title}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Preencha os dados do serviço pretendido. Ao enviar, a mensagem é preparada
-              automaticamente para o nosso atendimento no WhatsApp.
+            <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              {t.subtitle}
             </p>
 
-            <dl className="mt-8 space-y-4 border-t border-slate-200 pt-6 text-sm">
+            <dl className="mt-8 space-y-4 border-t border-slate-200 pt-6 text-sm dark:border-slate-800">
               <div>
-                <dt className="text-slate-500">WhatsApp directo</dt>
-                <dd className="mt-0.5 font-semibold text-[#0F2D59] tabular-nums">
+                <dt className="text-slate-500 dark:text-slate-400">{t.directWhatsapp}</dt>
+                <dd className="mt-0.5 font-semibold text-[#0F2D59] dark:text-white tabular-nums">
                   {MTSL_CONTACT.phonePrimary}
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Linha alternativa</dt>
-                <dd className="mt-0.5 font-semibold text-[#0F2D59] tabular-nums">
+                <dt className="text-slate-500 dark:text-slate-400">{t.altPhone}</dt>
+                <dd className="mt-0.5 font-semibold text-[#0F2D59] dark:text-white tabular-nums">
                   {MTSL_CONTACT.phoneSecondary}
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Correio electrónico</dt>
-                <dd className="mt-0.5 font-semibold text-[#0F2D59] break-all">
+                <dt className="text-slate-500 dark:text-slate-400">{t.email}</dt>
+                <dd className="mt-0.5 font-semibold text-[#0F2D59] dark:text-white break-all">
                   {MTSL_CONTACT.email}
                 </dd>
               </div>
             </dl>
           </div>
 
-          {/* Right column form */}
           <div className="lg:col-span-8">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-lg border border-slate-200 bg-slate-50/60 p-5 sm:p-8"
+              className="rounded-lg border border-slate-200 bg-slate-50/60 p-5 sm:p-8 dark:border-slate-800 dark:bg-slate-900"
             >
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="q-nome" className="block text-sm font-medium text-slate-800">
-                    Nome <span className="text-[#C81E2B]">*</span>
+                  <label
+                    htmlFor="q-nome"
+                    className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                  >
+                    {t.labelName} <span className="text-[#C81E2B] dark:text-[#F87171]">*</span>
                   </label>
                   <input
                     id="q-nome"
@@ -176,28 +185,34 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
                     required
                     value={form.nome}
                     onChange={(e) => updateField('nome', e.target.value)}
-                    placeholder="O seu nome completo"
+                    placeholder={t.placeholderName}
                     className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="q-empresa" className="block text-sm font-medium text-slate-800">
-                    Empresa
+                  <label
+                    htmlFor="q-empresa"
+                    className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                  >
+                    {t.labelCompany}
                   </label>
                   <input
                     id="q-empresa"
                     type="text"
                     value={form.empresa}
                     onChange={(e) => updateField('empresa', e.target.value)}
-                    placeholder="Nome da empresa (opcional)"
+                    placeholder={t.placeholderCompany}
                     className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="q-telefone" className="block text-sm font-medium text-slate-800">
-                    Telefone <span className="text-[#C81E2B]">*</span>
+                  <label
+                    htmlFor="q-telefone"
+                    className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                  >
+                    {t.labelPhone} <span className="text-[#C81E2B] dark:text-[#F87171]">*</span>
                   </label>
                   <input
                     id="q-telefone"
@@ -211,8 +226,11 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
                 </div>
 
                 <div>
-                  <label htmlFor="q-servico" className="block text-sm font-medium text-slate-800">
-                    Serviço
+                  <label
+                    htmlFor="q-servico"
+                    className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                  >
+                    {t.labelService}
                   </label>
                   <select
                     id="q-servico"
@@ -220,7 +238,7 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
                     onChange={(e) => updateField('servico', e.target.value)}
                     className={inputClass}
                   >
-                    {QUOTE_SERVICE_OPTIONS.map((option) => (
+                    {t.serviceOptions.map((option) => (
                       <option key={option} value={option}>
                         {option}
                       </option>
@@ -229,8 +247,11 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label htmlFor="q-viatura" className="block text-sm font-medium text-slate-800">
-                    Tipo de viatura
+                  <label
+                    htmlFor="q-viatura"
+                    className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                  >
+                    {t.labelVehicle}
                   </label>
                   <select
                     id="q-viatura"
@@ -238,7 +259,7 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
                     onChange={(e) => updateField('viatura', e.target.value)}
                     className={inputClass}
                   >
-                    {QUOTE_VEHICLE_OPTIONS.map((option) => (
+                    {t.vehicleOptions.map((option) => (
                       <option key={option} value={option}>
                         {option}
                       </option>
@@ -249,9 +270,9 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
                 <div>
                   <label
                     htmlFor="q-data-inicio"
-                    className="block text-sm font-medium text-slate-800"
+                    className="block text-sm font-medium text-slate-800 dark:text-slate-200"
                   >
-                    Data de início
+                    {t.labelStartDate}
                   </label>
                   <input
                     id="q-data-inicio"
@@ -263,8 +284,11 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
                 </div>
 
                 <div>
-                  <label htmlFor="q-data-fim" className="block text-sm font-medium text-slate-800">
-                    Data de término
+                  <label
+                    htmlFor="q-data-fim"
+                    className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                  >
+                    {t.labelEndDate}
                   </label>
                   <input
                     id="q-data-fim"
@@ -276,29 +300,35 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
                 </div>
 
                 <div>
-                  <label htmlFor="q-partida" className="block text-sm font-medium text-slate-800">
-                    Local de partida
+                  <label
+                    htmlFor="q-partida"
+                    className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                  >
+                    {t.labelPickup}
                   </label>
                   <input
                     id="q-partida"
                     type="text"
                     value={form.partida}
                     onChange={(e) => updateField('partida', e.target.value)}
-                    placeholder="Ex.: Maputo"
+                    placeholder={t.placeholderPickup}
                     className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="q-destino" className="block text-sm font-medium text-slate-800">
-                    Destino
+                  <label
+                    htmlFor="q-destino"
+                    className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                  >
+                    {t.labelDestination}
                   </label>
                   <input
                     id="q-destino"
                     type="text"
                     value={form.destino}
                     onChange={(e) => updateField('destino', e.target.value)}
-                    placeholder="Ex.: Beira, Tete ou além-fronteiras"
+                    placeholder={t.placeholderDestination}
                     className={inputClass}
                   />
                 </div>
@@ -306,17 +336,17 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="q-observacoes"
-                    className="block text-sm font-medium text-slate-800"
+                    className="block text-sm font-medium text-slate-800 dark:text-slate-200"
                   >
-                    Observações
+                    {t.labelNotes}
                   </label>
                   <textarea
                     id="q-observacoes"
                     rows={4}
                     value={form.observacoes}
                     onChange={(e) => updateField('observacoes', e.target.value)}
-                    placeholder="Número de passageiros, tipo de carga, requisitos de logística ou outras informações relevantes."
-                    className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[#0B7A85] focus:outline-none focus:ring-2 focus:ring-[#0B7A85]/20"
+                    placeholder={t.placeholderNotes}
+                    className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[#0B7A85] focus:outline-none focus:ring-2 focus:ring-[#0B7A85]/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
                   />
                 </div>
               </div>
@@ -324,7 +354,7 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
               {error && (
                 <p
                   role="alert"
-                  className="mt-5 rounded-md border border-[#C81E2B]/30 bg-[#C81E2B]/5 px-4 py-3 text-sm font-medium text-[#A51621]"
+                  className="mt-5 rounded-md border border-[#C81E2B]/30 bg-[#C81E2B]/5 px-4 py-3 text-sm font-medium text-[#A51621] dark:border-[#F87171]/40 dark:bg-[#C81E2B]/15 dark:text-[#FCA5A5]"
                 >
                   {error}
                 </p>
@@ -333,14 +363,11 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
               {submittedUrl && (
                 <div
                   role="status"
-                  className="mt-5 flex flex-col gap-3 rounded-md border border-[#0B7A85]/30 bg-[#0B7A85]/5 p-4 sm:flex-row sm:items-center sm:justify-between"
+                  className="mt-5 flex flex-col gap-3 rounded-md border border-[#0B7A85]/30 bg-[#0B7A85]/5 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-[#66DCE8]/40 dark:bg-[#0B7A85]/15"
                 >
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0B7A85]" />
-                    <p className="text-sm text-slate-800">
-                      Pedido preparado. Caso o WhatsApp não abra automaticamente, utilize a
-                      ligação directa ao lado.
-                    </p>
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0B7A85] dark:text-[#66DCE8]" />
+                    <p className="text-sm text-slate-800 dark:text-slate-100">{t.preparedText}</p>
                   </div>
                   <a
                     href={submittedUrl}
@@ -349,21 +376,19 @@ export function QuoteFormSection({ prefill }: QuoteFormSectionProps) {
                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#0B7A85] px-4 py-2 text-sm font-semibold text-white hover:bg-[#085E67] whitespace-nowrap shrink-0 transition-colors"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    Abrir WhatsApp
+                    {t.openWhatsappBtn}
                   </a>
                 </div>
               )}
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-slate-500">
-                  Os campos assinalados com * são obrigatórios.
-                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{t.requiredNote}</p>
                 <button
                   type="submit"
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-[#C81E2B] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#A51621] whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C81E2B] focus-visible:ring-offset-2"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  Enviar pedido no WhatsApp
+                  {t.submitBtn}
                 </button>
               </div>
             </form>

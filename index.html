@@ -4,6 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="MTSL" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('mtsl_theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+          var lang = localStorage.getItem('mtsl_lang');
+          if (lang === 'en' || lang === 'fr' || lang === 'pt') {
+            document.documentElement.lang = lang === 'pt' ? 'pt-MZ' : lang;
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>MTSL – Aluguer de Viaturas e Transportes em Maputo</title>
     <meta
       name="description"

@@ -1,38 +1,107 @@
-import { useMemo, useState } from 'react';
-import { ArrowRight, Maximize2, MessageCircle } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, Download, Maximize2, MessageCircle, WifiOff } from 'lucide-react';
 import {
-  CLEANING_SERVICES,
-  CORE_VALUES,
-  FLEET_CATEGORIES,
-  FLEET_ITEMS,
-  MACHINERY_ITEMS,
   MEDIA_ASSETS,
   MTSL_CONTACT,
-  NAV_LINKS,
-  TRANSPORT_SERVICES,
   type FleetCategory,
   type GalleryItem,
 } from './data/mtslData';
+import {
+  LANGUAGE_LABELS,
+  TRANSLATIONS,
+  type Language,
+} from './data/translations';
+import { usePWAInstall } from './hooks/usePWAInstall';
 import { BrandMark } from './components/BrandMark';
 import { ContactSection } from './components/ContactSection';
 import { EquipmentArtwork } from './components/EquipmentArtwork';
 import { Header } from './components/Header';
+import { InstallAppModal } from './components/InstallAppModal';
 import { Lightbox } from './components/Lightbox';
 import { PricingSection } from './components/PricingSection';
 import { QuoteFormSection, type QuotePrefill } from './components/QuoteFormSection';
 
+function getInitialLang(): Language {
+  try {
+    const saved = localStorage.getItem('mtsl_lang');
+    if (saved === 'pt' || saved === 'en' || saved === 'fr') return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return 'pt';
+}
+
+function getInitialDark(): boolean {
+  try {
+    return localStorage.getItem('mtsl_theme') === 'dark';
+  } catch {
+    return false;
+  }
+}
+
 export default function App() {
+  const [lang, setLang] = useState<Language>(getInitialLang);
+  const [isDark, setIsDark] = useState<boolean>(getInitialDark);
   const [fleetFilter, setFleetFilter] = useState<FleetCategory>('Todos');
   const [lightboxState, setLightboxState] = useState<{
     items: GalleryItem[];
     index: number;
+    categoryMap?: Record<string, string>;
   } | null>(null);
   const [quotePrefill, setQuotePrefill] = useState<QuotePrefill | null>(null);
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+  const [isOnline, setIsOnline] = useState<boolean>(
+    typeof navigator !== 'undefined' ? navigator.onLine : true
+  );
+
+  const pwa = usePWAInstall();
+  const t = TRANSLATIONS[lang];
+
+  // Sync language preference with <html lang>, <title>, and localStorage
+  useEffect(() => {
+    document.documentElement.lang = LANGUAGE_LABELS[lang].htmlLang;
+    document.title = t.metaTitle;
+    try {
+      localStorage.setItem('mtsl_lang', lang);
+    } catch {
+      // ignore storage errors
+    }
+  }, [lang, t.metaTitle]);
+
+  // Sync dark mode class on <html> and localStorage
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      localStorage.setItem('mtsl_theme', isDark ? 'dark' : 'light');
+    } catch {
+      // ignore storage errors
+    }
+  }, [isDark]);
+
+  // Monitor real browser connectivity for offline banner
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
+
+  const fleetCategoryLabelMap = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const c of t.fleet.categories) {
+      map[c.key] = c.label;
+    }
+    return map;
+  }, [t.fleet.categories]);
 
   const filteredFleet = useMemo(() => {
-    if (fleetFilter === 'Todos') return FLEET_ITEMS;
-    return FLEET_ITEMS.filter((item) => item.category === fleetFilter);
-  }, [fleetFilter]);
+    if (fleetFilter === 'Todos') return t.fleet.items;
+    return t.fleet.items.filter((item) => item.category === fleetFilter);
+  }, [fleetFilter, t.fleet.items]);
 
   const scrollToQuote = (prefill?: Partial<QuotePrefill>) => {
     if (prefill) {
@@ -45,37 +114,45 @@ export default function App() {
   };
 
   const whatsappDirectUrl = `https://wa.me/${MTSL_CONTACT.phonePrimaryRaw}?text=${encodeURIComponent(
-    'Olá MTSL, gostaria de obter mais informações sobre os vossos serviços.'
+    t.hero.whatsappGreeting
   )}`;
 
   const handleSelectPriceVehicle = (vehicleOption: string, periodLabel: string) => {
     scrollToQuote({
-      service: 'Aluguer de viaturas',
+      service: t.quote.serviceOptions[t.pricing.rentalServiceOptionIndex],
       vehicle: vehicleOption,
-      notes: `Interesse na modalidade: ${periodLabel}.`,
+      notes: `${t.quote.prefillPeriodPrefix} ${periodLabel}.`,
     });
   };
 
   const handleQuoteFromLightbox = (itemTitle: string) => {
     scrollToQuote({
-      notes: `Pedido de cotação referente a: ${itemTitle}.`,
+      notes: `${t.quote.prefillItemPrefix} ${itemTitle}.`,
     });
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
-      <Header onRequestQuote={() => scrollToQuote()} />
+    <div className="min-h-screen bg-white text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+      <Header
+        t={t}
+        lang={lang}
+        onChangeLang={setLang}
+        isDark={isDark}
+        onToggleTheme={() => setIsDark((prev) => !prev)}
+        onRequestQuote={() => scrollToQuote()}
+        onOpenInstall={() => setInstallModalOpen(true)}
+        showInstallAction={!pwa.isInstalled}
+      />
 
       <main className="pt-16">
         {/* 2. INÍCIO (HERO) */}
         <section id="inicio" className="relative isolate overflow-hidden bg-[#0F2D59]">
           <img
             src={MEDIA_ASSETS.heroCoach}
-            alt="Autocarro executivo branco da frota MTSL"
+            alt="MTSL executive coach bus"
             referrerPolicy="no-referrer"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
-          {/* Measured contrast scrim for WCAG AA legibility */}
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-r from-[#0A1E3D]/92 via-[#0F2D59]/80 to-[#0B7A85]/45"
@@ -88,20 +165,20 @@ export default function App() {
               </p>
 
               <h1 className="mt-4 text-[clamp(2.1rem,4.5vw,3.6rem)] font-bold leading-[1.1] tracking-tight text-white">
-                Transporte de pessoas e bens em Moçambique e além-fronteiras
+                {t.hero.title}
               </h1>
 
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
-                {MTSL_CONTACT.slogan}
+                {t.hero.slogan}
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <button
                   type="button"
                   onClick={() => scrollToQuote()}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-[#C81E2B] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#A51621] whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2D59]"
                 >
-                  Pedir Cotação
+                  {t.ctaQuote}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
 
@@ -112,44 +189,57 @@ export default function App() {
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-white/60 bg-white/10 px-6 py-3 text-base font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  Falar no WhatsApp
+                  {t.hero.whatsappCta}
                 </a>
+
+                {!pwa.isInstalled && (
+                  <button
+                    type="button"
+                    onClick={() => setInstallModalOpen(true)}
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-white/35 bg-transparent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/15 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    {t.ctaInstall}
+                  </button>
+                )}
               </div>
             </div>
           </div>
         </section>
 
         {/* 3. SOBRE NÓS */}
-        <section id="sobre" className="bg-white py-16 sm:py-24">
+        <section id="sobre" className="bg-white py-16 sm:py-24 dark:bg-slate-950">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-14">
               <div className="flex flex-col justify-center lg:col-span-6">
-                <p className="text-sm font-semibold text-[#0B7A85]">Sobre nós</p>
-                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] sm:text-4xl">
-                  Mobilidade, logística e serviços gerais com sede em Maputo
+                <p className="text-sm font-semibold text-[#0B7A85] dark:text-[#66DCE8]">
+                  {t.about.kicker}
+                </p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] dark:text-white sm:text-4xl">
+                  {t.about.title}
                 </h2>
-                <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
-                  A <strong className="font-semibold text-[#0F2D59]">MTSL – Mutemba Transportes e Serviços, Lda.</strong>{' '}
-                  dedica-se ao aluguer de diversos tipos de meios de transporte e ao transporte
-                  de bens e pessoas, em todo o território nacional e internacional.
+                <p className="mt-5 text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+                  {t.about.p1Start ? `${t.about.p1Start} ` : ''}
+                  <strong className="font-semibold text-[#0F2D59] dark:text-white">
+                    {MTSL_CONTACT.companyFull}
+                  </strong>{' '}
+                  {t.about.p1End}
                 </p>
-                <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  Presta também serviços de limpeza, manutenção de edifícios, fumigação,
-                  desratização e desinfecção, assegurando soluções completas para empresas,
-                  instituições e particulares a partir da sua sede em Maputo.
+                <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                  {t.about.p2}
                 </p>
-                <p className="mt-6 text-sm font-medium text-slate-500">
-                  Maputo, Moçambique
+                <p className="mt-6 text-sm font-medium text-slate-500 dark:text-slate-400">
+                  {t.about.metaLeft}
                   <span aria-hidden="true"> · </span>
-                  Atuação nacional e internacional
+                  {t.about.metaRight}
                 </p>
               </div>
 
               <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-lg bg-slate-100 h-full">
+                <div className="overflow-hidden rounded-lg bg-slate-100 h-full dark:bg-slate-900">
                   <img
                     src={MEDIA_ASSETS.suvPickup}
-                    alt="Pick-up 4x4 de cabine dupla e SUV executivo disponíveis para aluguer em Maputo"
+                    alt={t.about.imageAlt}
                     loading="lazy"
                     referrerPolicy="no-referrer"
                     className="aspect-[4/3] h-full w-full object-cover"
@@ -161,23 +251,27 @@ export default function App() {
         </section>
 
         {/* 4. VALORES */}
-        <section className="border-t border-slate-200 bg-slate-50 py-14 sm:py-20">
+        <section className="border-t border-slate-200 bg-slate-50 py-14 sm:py-20 dark:border-slate-800 dark:bg-slate-900/50">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-[#0B7A85]">Os nossos valores</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0F2D59] sm:text-3xl">
-                Princípios que orientam cada operação
+              <p className="text-sm font-semibold text-[#0B7A85] dark:text-[#66DCE8]">
+                {t.values.kicker}
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0F2D59] dark:text-white sm:text-3xl">
+                {t.values.title}
               </h2>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 border-t border-slate-200 pt-8 sm:grid-cols-2 lg:grid-cols-5">
-              {CORE_VALUES.map((value) => (
+            <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 border-t border-slate-200 pt-8 sm:grid-cols-2 lg:grid-cols-5 dark:border-slate-800">
+              {t.values.items.map((value) => (
                 <div key={value.index}>
-                  <p className="text-sm font-semibold text-[#C81E2B] tabular-nums">
+                  <p className="text-sm font-semibold text-[#C81E2B] dark:text-[#F87171] tabular-nums">
                     {value.index}.
                   </p>
-                  <h3 className="mt-1.5 text-lg font-bold text-[#0F2D59]">{value.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  <h3 className="mt-1.5 text-lg font-bold text-[#0F2D59] dark:text-white">
+                    {value.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {value.description}
                   </p>
                 </div>
@@ -187,29 +281,37 @@ export default function App() {
         </section>
 
         {/* 5. SERVIÇOS DE TRANSPORTE */}
-        <section id="servicos" className="border-t border-slate-200 bg-white py-16 sm:py-24">
+        <section
+          id="servicos"
+          className="border-t border-slate-200 bg-white py-16 sm:py-24 dark:border-slate-800 dark:bg-slate-950"
+        >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-[#0B7A85]">Serviços de transporte</p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] sm:text-4xl">
-                Soluções de transporte de pessoas, carga e apoio operacional
+              <p className="text-sm font-semibold text-[#0B7A85] dark:text-[#66DCE8]">
+                {t.transport.kicker}
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] dark:text-white sm:text-4xl">
+                {t.transport.title}
               </h2>
-              <p className="mt-3 text-base text-slate-600">
-                Meios adequados para deslocações urbanas, interprovinciais, eventos, projectos
-                industriais e rotas além-fronteiras.
+              <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+                {t.transport.subtitle}
               </p>
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {TRANSPORT_SERVICES.map((service) => (
+              {t.transport.items.map((service) => (
                 <article
                   key={service.title}
-                  className="flex h-full flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 transition-colors hover:border-[#0B7A85]/50"
+                  className="flex h-full flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 transition-colors hover:border-[#0B7A85]/50 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#66DCE8]/50"
                 >
                   <div>
-                    <p className="text-xs font-medium text-[#0B7A85]">{service.meta}</p>
-                    <h3 className="mt-2 text-lg font-bold text-[#0F2D59]">{service.title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                    <p className="text-xs font-medium text-[#0B7A85] dark:text-[#66DCE8]">
+                      {service.meta}
+                    </p>
+                    <h3 className="mt-2 text-lg font-bold text-[#0F2D59] dark:text-white">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       {service.description}
                     </p>
                   </div>
@@ -220,23 +322,24 @@ export default function App() {
         </section>
 
         {/* 6. LIMPEZA E MANUTENÇÃO */}
-        <section className="border-t border-slate-200 bg-slate-50 py-16 sm:py-24">
+        <section className="border-t border-slate-200 bg-slate-50 py-16 sm:py-24 dark:border-slate-800 dark:bg-slate-900/50">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
               <div className="lg:col-span-5">
-                <p className="text-sm font-semibold text-[#0B7A85]">Limpeza e manutenção</p>
-                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] sm:text-4xl">
-                  Conservação de edifícios e serviços de higiene
+                <p className="text-sm font-semibold text-[#0B7A85] dark:text-[#66DCE8]">
+                  {t.cleaning.kicker}
+                </p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] dark:text-white sm:text-4xl">
+                  {t.cleaning.title}
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  Apoiamos empresas, condomínios e instalações industriais na preservação diária
-                  dos seus espaços, com equipas dedicadas e controlo rigoroso de higiene.
+                <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                  {t.cleaning.subtitle}
                 </p>
 
-                <div className="mt-8 overflow-hidden rounded-lg bg-slate-200">
+                <div className="mt-8 overflow-hidden rounded-lg bg-slate-200 dark:bg-slate-800">
                   <img
                     src={MEDIA_ASSETS.cleaning}
-                    alt="Equipa profissional de limpeza e manutenção de edifícios da MTSL"
+                    alt={t.cleaning.imageAlt}
                     loading="lazy"
                     referrerPolicy="no-referrer"
                     className="aspect-[4/3] w-full object-cover"
@@ -245,13 +348,15 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-                {CLEANING_SERVICES.map((service) => (
+                {t.cleaning.items.map((service) => (
                   <article
                     key={service.title}
-                    className="rounded-lg border border-slate-200 bg-white p-5 transition-colors hover:border-[#0B7A85]/50"
+                    className="rounded-lg border border-slate-200 bg-white p-5 transition-colors hover:border-[#0B7A85]/50 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#66DCE8]/50"
                   >
-                    <h3 className="text-base font-bold text-[#0F2D59]">{service.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    <h3 className="text-base font-bold text-[#0F2D59] dark:text-white">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       {service.description}
                     </p>
                   </article>
@@ -262,39 +367,43 @@ export default function App() {
         </section>
 
         {/* 7. FROTA DISPONÍVEL */}
-        <section id="frota" className="border-t border-slate-200 bg-white py-16 sm:py-24">
+        <section
+          id="frota"
+          className="border-t border-slate-200 bg-white py-16 sm:py-24 dark:border-slate-800 dark:bg-slate-950"
+        >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
-                <p className="text-sm font-semibold text-[#0B7A85]">Frota disponível</p>
-                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] sm:text-4xl">
-                  Explore as nossas categorias de viaturas
+                <p className="text-sm font-semibold text-[#0B7A85] dark:text-[#66DCE8]">
+                  {t.fleet.kicker}
+                </p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] dark:text-white sm:text-4xl">
+                  {t.fleet.title}
                 </h2>
-                <p className="mt-3 text-base text-slate-600">
-                  Filtre por tipologia e clique em qualquer viatura para ampliar os detalhes.
+                <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+                  {t.fleet.subtitle}
                 </p>
               </div>
 
-              {/* Filter controls */}
               <div
-                className="flex flex-wrap gap-1.5 rounded-lg border border-slate-200 bg-slate-50 p-1"
+                className="flex flex-wrap gap-1.5 rounded-lg border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-900"
                 role="tablist"
-                aria-label="Filtrar frota por categoria"
+                aria-label={t.fleet.filterLabel}
               >
-                {FLEET_CATEGORIES.map((category) => (
+                {t.fleet.categories.map(({ key, label }) => (
                   <button
-                    key={category}
+                    key={key}
                     type="button"
                     role="tab"
-                    aria-selected={fleetFilter === category}
-                    onClick={() => setFleetFilter(category)}
+                    aria-selected={fleetFilter === key}
+                    onClick={() => setFleetFilter(key)}
                     className={`min-h-[38px] rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A85] ${
-                      fleetFilter === category
-                        ? 'bg-[#0F2D59] text-white'
-                        : 'text-slate-700 hover:bg-white hover:text-[#0F2D59]'
+                      fleetFilter === key
+                        ? 'bg-[#0F2D59] text-white dark:bg-[#0B7A85]'
+                        : 'text-slate-700 hover:bg-white hover:text-[#0F2D59] dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
                     }`}
                   >
-                    {category}
+                    {label}
                   </button>
                 ))}
               </div>
@@ -305,10 +414,16 @@ export default function App() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setLightboxState({ items: filteredFleet, index: idx })}
-                  className="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-left transition-colors hover:border-[#0B7A85] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A85]"
+                  onClick={() =>
+                    setLightboxState({
+                      items: filteredFleet,
+                      index: idx,
+                      categoryMap: fleetCategoryLabelMap,
+                    })
+                  }
+                  className="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-left transition-colors hover:border-[#0B7A85] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#66DCE8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A85]"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
                     {item.image ? (
                       <img
                         src={item.image}
@@ -323,18 +438,18 @@ export default function App() {
                     )}
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-md bg-white/90 text-[#0F2D59] opacity-90 shadow-sm transition-opacity group-hover:opacity-100"
+                      className="absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-md bg-white/90 text-[#0F2D59] opacity-90 shadow-sm transition-opacity group-hover:opacity-100 dark:bg-slate-900/90 dark:text-white"
                     >
                       <Maximize2 className="h-4 w-4" />
                     </span>
                   </div>
                   <div className="p-4">
-                    <p className="text-xs font-medium text-[#0B7A85]">
-                      {item.category}
+                    <p className="text-xs font-medium text-[#0B7A85] dark:text-[#66DCE8]">
+                      {fleetCategoryLabelMap[item.category] ?? item.category}
                       <span aria-hidden="true"> · </span>
                       {item.subtitle}
                     </p>
-                    <h3 className="mt-1 text-base font-bold text-[#0F2D59] group-hover:text-[#0B7A85] transition-colors">
+                    <h3 className="mt-1 text-base font-bold text-[#0F2D59] group-hover:text-[#0B7A85] dark:text-white dark:group-hover:text-[#66DCE8] transition-colors">
                       {item.title}
                     </h3>
                   </div>
@@ -345,27 +460,30 @@ export default function App() {
         </section>
 
         {/* 8. MÁQUINAS DE CONSTRUÇÃO CIVIL E MINERAÇÃO */}
-        <section id="maquinas" className="border-t border-slate-200 bg-slate-50 py-16 sm:py-24">
+        <section
+          id="maquinas"
+          className="border-t border-slate-200 bg-slate-50 py-16 sm:py-24 dark:border-slate-800 dark:bg-slate-900/50"
+        >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-[#0B7A85]">
-                Maquinaria de construção civil e mineração
+              <p className="text-sm font-semibold text-[#0B7A85] dark:text-[#66DCE8]">
+                {t.machinery.kicker}
               </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] sm:text-4xl">
-                Equipamento pesado para obras e projectos mineiros
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2D59] dark:text-white sm:text-4xl">
+                {t.machinery.title}
               </h2>
-              <p className="mt-3 text-base text-slate-600">
-                Clique em cada equipamento para consultar a descrição técnica e solicitar cotação.
+              <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+                {t.machinery.subtitle}
               </p>
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {MACHINERY_ITEMS.map((item, idx) => (
+              {t.machinery.items.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setLightboxState({ items: MACHINERY_ITEMS, index: idx })}
-                  className="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-left transition-colors hover:border-[#0B7A85] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A85]"
+                  onClick={() => setLightboxState({ items: t.machinery.items, index: idx })}
+                  className="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-left transition-colors hover:border-[#0B7A85] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#66DCE8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A85]"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0F2D59]">
                     {item.image ? (
@@ -382,18 +500,18 @@ export default function App() {
                     )}
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-md bg-white/90 text-[#0F2D59] opacity-90 shadow-sm transition-opacity group-hover:opacity-100"
+                      className="absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-md bg-white/90 text-[#0F2D59] opacity-90 shadow-sm transition-opacity group-hover:opacity-100 dark:bg-slate-900/90 dark:text-white"
                     >
                       <Maximize2 className="h-4 w-4" />
                     </span>
                   </div>
                   <div className="p-5">
-                    <p className="text-xs font-medium text-[#0B7A85]">
+                    <p className="text-xs font-medium text-[#0B7A85] dark:text-[#66DCE8]">
                       {item.category}
                       <span aria-hidden="true"> · </span>
                       {item.subtitle}
                     </p>
-                    <h3 className="mt-1 text-lg font-bold text-[#0F2D59] group-hover:text-[#0B7A85] transition-colors">
+                    <h3 className="mt-1 text-lg font-bold text-[#0F2D59] group-hover:text-[#0B7A85] dark:text-white dark:group-hover:text-[#66DCE8] transition-colors">
                       {item.title}
                     </h3>
                   </div>
@@ -404,23 +522,18 @@ export default function App() {
         </section>
 
         {/* 9. COMPROMISSO */}
-        <section className="bg-[#0F2D59] py-16 text-white sm:py-20">
+        <section className="bg-[#0F2D59] py-16 text-white sm:py-20 dark:bg-[#0B2244]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-5">
-                <p className="text-sm font-medium text-[#5DD3DF]">O nosso compromisso</p>
+                <p className="text-sm font-medium text-[#5DD3DF]">{t.commitment.kicker}</p>
                 <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  Serviço eficiente, seguro, pontual e responsável
+                  {t.commitment.title}
                 </h2>
               </div>
 
               <div className="grid grid-cols-2 gap-6 border-t border-white/15 pt-6 sm:grid-cols-4 lg:col-span-7 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
-                {[
-                  { label: 'Eficiente', desc: 'Planeamento adaptado a cada operação' },
-                  { label: 'Seguro', desc: 'Rigor nas viaturas e nos procedimentos' },
-                  { label: 'Pontual', desc: 'Respeito pelos horários acordados' },
-                  { label: 'Responsável', desc: 'Seriedade em todo o percurso' },
-                ].map((pillar) => (
+                {t.commitment.pillars.map((pillar) => (
                   <div key={pillar.label}>
                     <h3 className="text-lg font-bold text-white">{pillar.label}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-white/75">{pillar.desc}</p>
@@ -432,17 +545,17 @@ export default function App() {
         </section>
 
         {/* 10. TABELA DE PREÇOS */}
-        <PricingSection onSelectVehicleForQuote={handleSelectPriceVehicle} />
+        <PricingSection t={t.pricing} onSelectVehicleForQuote={handleSelectPriceVehicle} />
 
         {/* 11. FORMULÁRIO DE COTAÇÃO */}
-        <QuoteFormSection prefill={quotePrefill} />
+        <QuoteFormSection t={t.quote} prefill={quotePrefill} />
 
         {/* 12. CONTACTOS E MAPA */}
-        <ContactSection />
+        <ContactSection t={t.contact} />
       </main>
 
       {/* 13. RODAPÉ */}
-      <footer className="border-t border-slate-200 bg-[#0A1E3D] text-white">
+      <footer className="border-t border-slate-200 bg-[#0A1E3D] text-white dark:border-slate-800 dark:bg-[#061327]">
         <div className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 sm:pb-12 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
             <div className="md:col-span-5">
@@ -450,13 +563,24 @@ export default function App() {
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/75">
                 {MTSL_CONTACT.companyFull}
               </p>
-              <p className="mt-2 text-sm text-white/65">{MTSL_CONTACT.slogan}</p>
+              <p className="mt-2 text-sm text-white/65">{t.hero.slogan}</p>
+
+              {!pwa.isInstalled && (
+                <button
+                  type="button"
+                  onClick={() => setInstallModalOpen(true)}
+                  className="mt-5 inline-flex min-h-[40px] items-center gap-2 rounded-md border border-white/25 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:bg-white/15 transition-colors"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t.footer.installAppLink}
+                </button>
+              )}
             </div>
 
             <div className="md:col-span-4">
-              <h3 className="text-sm font-semibold text-white">Ligações rápidas</h3>
+              <h3 className="text-sm font-semibold text-white">{t.footer.quickLinks}</h3>
               <ul className="mt-3 grid grid-cols-2 gap-2 text-sm text-white/75">
-                {NAV_LINKS.map((link) => (
+                {t.nav.map((link) => (
                   <li key={link.href}>
                     <a href={link.href} className="hover:text-white transition-colors">
                       {link.label}
@@ -465,14 +589,14 @@ export default function App() {
                 ))}
                 <li>
                   <a href="#cotacao" className="hover:text-white transition-colors">
-                    Pedir Cotação
+                    {t.ctaQuote}
                   </a>
                 </li>
               </ul>
             </div>
 
             <div className="md:col-span-3">
-              <h3 className="text-sm font-semibold text-white">Contactos</h3>
+              <h3 className="text-sm font-semibold text-white">{t.footer.contacts}</h3>
               <ul className="mt-3 space-y-1.5 text-sm text-white/75 tabular-nums">
                 <li>
                   <a
@@ -506,10 +630,10 @@ export default function App() {
           <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between sm:pr-40">
             <p>© MTSL – Mutemba Transportes e Serviços, Lda.</p>
             <p>
-              Desenvolvido por:{' '}
+              {t.footer.developedBy}{' '}
               <a
                 href="mailto:ebenchume@sapo.mz"
-                aria-label="Contactar echpro, ei. por email"
+                aria-label={t.footer.devEmailAria}
                 className="text-inherit no-underline hover:text-inherit focus:outline-none focus-visible:ring-1 focus-visible:ring-white/60 rounded"
               >
                 echpro, ei.
@@ -519,12 +643,23 @@ export default function App() {
         </div>
       </footer>
 
+      {/* Offline indicator */}
+      {!isOnline && (
+        <div
+          role="status"
+          className="fixed bottom-5 left-5 z-40 flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-medium text-amber-900 shadow-lg dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
+        >
+          <WifiOff className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{t.offlineNotice}</span>
+        </div>
+      )}
+
       {/* Botão flutuante de WhatsApp (+258 84 66 89 525) */}
       <a
         href={whatsappDirectUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Falar no WhatsApp: ${MTSL_CONTACT.phonePrimary}`}
+        aria-label={`${t.hero.whatsappCta}: ${MTSL_CONTACT.phonePrimary}`}
         className="fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0B7A85] text-white shadow-lg transition-transform duration-200 hover:scale-105 hover:bg-[#085E67] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A85] focus-visible:ring-offset-2 sm:h-13 sm:w-auto sm:gap-2 sm:rounded-full sm:px-5"
       >
         <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -540,6 +675,20 @@ export default function App() {
           setLightboxState((prev) => (prev ? { ...prev, index: nextIndex } : null))
         }
         onRequestQuoteFor={handleQuoteFromLightbox}
+        labels={t.lightbox}
+        quoteLabel={t.ctaQuote}
+        categoryLabelMap={lightboxState?.categoryMap}
+      />
+
+      {/* PWA Install Modal (Android / iOS / Windows) */}
+      <InstallAppModal
+        open={installModalOpen}
+        onClose={() => setInstallModalOpen(false)}
+        t={t.install}
+        isInstallable={pwa.isInstallable}
+        isInstalled={pwa.isInstalled}
+        detectedPlatform={pwa.platform}
+        onInstall={pwa.install}
       />
     </div>
   );
