@@ -19,10 +19,12 @@ import { CatalogSection } from './components/CatalogSection';
 import { ContactSection } from './components/ContactSection';
 import { EquipmentArtwork } from './components/EquipmentArtwork';
 import { Header } from './components/Header';
+import { HolidayBanner, HolidayGreetingModal } from './components/HolidayGreeting';
 import { InstallAppModal } from './components/InstallAppModal';
 import { Lightbox } from './components/Lightbox';
 import { PricingSection } from './components/PricingSection';
 import { QuoteFormSection, type QuotePrefill } from './components/QuoteFormSection';
+import { WeatherSection } from './components/WeatherSection';
 
 function getInitialLang(): Language {
   try {
@@ -54,6 +56,14 @@ export default function App() {
   const [quotePrefill, setQuotePrefill] = useState<QuotePrefill | null>(null);
   const [installModalOpen, setInstallModalOpen] = useState(false);
   const [catalogModalOpen, setCatalogModalOpen] = useState(false);
+  const [holidayModalOpen, setHolidayModalOpen] = useState(false);
+  const [holidayBannerDismissed, setHolidayBannerDismissed] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem('mtsl_holiday_2027_dismissed') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [isOnline, setIsOnline] = useState<boolean>(
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
@@ -149,6 +159,22 @@ export default function App() {
       />
 
       <main className="pt-16">
+        {/* Mensagem de Boas Festas — Natal e Próspero Ano Novo 2027 */}
+        {!holidayBannerDismissed && (
+          <HolidayBanner
+            t={t.holiday}
+            onOpenModal={() => setHolidayModalOpen(true)}
+            onDismiss={() => {
+              setHolidayBannerDismissed(true);
+              try {
+                sessionStorage.setItem('mtsl_holiday_2027_dismissed', '1');
+              } catch {
+                // ignore storage errors
+              }
+            }}
+          />
+        )}
+
         {/* 2. INÍCIO (HERO) */}
         <section id="inicio" className="relative isolate overflow-hidden bg-[#0F2D59]">
           <img
@@ -570,6 +596,9 @@ export default function App() {
 
         {/* 12. CONTACTOS E MAPA */}
         <ContactSection t={t.contact} />
+
+        {/* 12B. SISTEMA DE METEOROLOGIA (MOÇAMBIQUE E CORREDORES) */}
+        <WeatherSection t={t.weather} lang={lang} />
       </main>
 
       {/* 13. RODAPÉ */}
@@ -618,6 +647,20 @@ export default function App() {
                   >
                     {t.catalog.downloadPdfBtn}
                   </a>
+                </li>
+                <li>
+                  <a href="#meteorologia" className="hover:text-white transition-colors">
+                    {t.weather.kicker}
+                  </a>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setHolidayModalOpen(true)}
+                    className="text-left hover:text-white transition-colors"
+                  >
+                    {t.holiday.footerLink}
+                  </button>
                 </li>
               </ul>
             </div>
@@ -712,6 +755,13 @@ export default function App() {
         open={catalogModalOpen}
         onClose={() => setCatalogModalOpen(false)}
         t={t}
+      />
+
+      {/* Mensagem de Natal e Próspero Ano Novo 2027 */}
+      <HolidayGreetingModal
+        open={holidayModalOpen}
+        onClose={() => setHolidayModalOpen(false)}
+        t={t.holiday}
       />
 
       {/* PWA Install Modal (Android / iOS / Windows) */}

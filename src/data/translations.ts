@@ -244,6 +244,62 @@ export interface TranslationContent {
     slideContactsTitle: string;
     whatsappBtn: string;
   };
+  weather: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    cityLabel: string;
+    refreshBtn: string;
+    loadingText: string;
+    errorText: string;
+    retryBtn: string;
+    updatedAtLabel: string;
+    offlineCacheNote: string;
+    feelsLike: string;
+    humidity: string;
+    wind: string;
+    rainChance: string;
+    forecastTitle: string;
+    todayLabel: string;
+    advisoryTitle: string;
+    sourceNote: string;
+    advisories: {
+      storm: string;
+      rain: string;
+      fog: string;
+      wind: string;
+      heat: string;
+      clear: string;
+    };
+    conditions: {
+      clear: string;
+      mainlyClear: string;
+      partlyCloudy: string;
+      overcast: string;
+      fog: string;
+      drizzle: string;
+      rain: string;
+      heavyRain: string;
+      thunderstorm: string;
+      variable: string;
+    };
+  };
+  holiday: {
+    bannerText: string;
+    bannerCta: string;
+    dismissLabel: string;
+    kicker: string;
+    title: string;
+    greeting: string;
+    p1: string;
+    p2: string;
+    p3: string;
+    signature: string;
+    signatureRole: string;
+    whatsappBtn: string;
+    closeBtn: string;
+    footerLink: string;
+  };
   offlineNotice: string;
 }
 
@@ -1098,6 +1154,63 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       slideContactsTitle: 'Contactos e Pedido de Cotação',
       whatsappBtn: 'Falar no WhatsApp',
     },
+    weather: {
+      kicker: 'Meteorologia e rotas',
+      title: 'Previsão do tempo em Moçambique e corredores',
+      subtitle:
+        'Consulte as condições meteorológicas em tempo real antes de planear viagens interprovinciais, deslocações transfronteiriças ou trabalhos de campo e construção civil.',
+      cityLabel: 'Seleccionar cidade / corredor',
+      refreshBtn: 'Actualizar',
+      loadingText: 'A obter dados meteorológicos em tempo real...',
+      errorText: 'Não foi possível obter a previsão do tempo neste momento.',
+      retryBtn: 'Tentar novamente',
+      updatedAtLabel: 'Actualizado às',
+      offlineCacheNote: 'A mostrar últimos dados guardados no dispositivo.',
+      feelsLike: 'Sensação',
+      humidity: 'Humidade',
+      wind: 'Vento',
+      rainChance: 'Chuva',
+      forecastTitle: 'Previsão para os próximos 5 dias',
+      todayLabel: 'Hoje',
+      advisoryTitle: 'Orientação para circulação e operações',
+      sourceNote: 'Dados meteorológicos fornecidos em tempo real via Open-Meteo.',
+      advisories: {
+        storm: 'Trovoada ou precipitação intensa prevista: redobre a atenção, reduza a velocidade e evite atravessamentos alagados.',
+        rain: 'Piso potencialmente escorregadio e visibilidade reduzida: aumente a distância de segurança e verifique limpa-para-brisas.',
+        fog: 'Possibilidade de neblina ou visibilidade reduzida: circule com médios ligados e atenção nas bermas.',
+        wind: 'Vento mais forte na região: cautela acrescida para autocarros, camiões com baú elevado e operações de grua.',
+        heat: 'Temperatura elevada prevista: confirme pressão dos pneus, arrefecimento do motor e hidratação das equipas em obra.',
+        clear: 'Condições favoráveis para transporte rodoviário, deslocações interprovinciais e trabalhos ao ar livre.',
+      },
+      conditions: {
+        clear: 'Céu limpo',
+        mainlyClear: 'Predominantemente limpo',
+        partlyCloudy: 'Parcialmente nublado',
+        overcast: 'Céu muito nublado',
+        fog: 'Neblina / Nevoeiro',
+        drizzle: 'Chuvisco',
+        rain: 'Chuva',
+        heavyRain: 'Chuva forte',
+        thunderstorm: 'Trovoada',
+        variable: 'Tempo variável',
+      },
+    },
+    holiday: {
+      bannerText: 'Feliz Natal e um Próspero Ano Novo 2027!',
+      bannerCta: 'Ler Mensagem',
+      dismissLabel: 'Fechar aviso de Boas Festas',
+      kicker: 'Boas Festas · 2026 / 2027',
+      title: 'Feliz Natal e um Próspero Ano Novo 2027',
+      greeting: 'Estimados Clientes, Parceiros e Amigos,',
+      p1: 'Nesta época de paz, união e gratidão, a MTSL – Mutemba Transportes e Serviços, Lda. agradece sinceramente a confiança depositada na nossa equipa e nos nossos serviços ao longo de todo o ano.',
+      p2: 'Desejamos a si, à sua família e à sua organização um Santo e Feliz Natal, repleto de saúde, harmonia e alegria, e um Próspero Ano Novo de 2027 cheio de conquistas, segurança e sucesso em cada percurso.',
+      p3: 'Continuamos firmes no nosso compromisso de servi-lo com dedicação, zelo, competência, responsabilidade e qualidade em todo o país e além-fronteiras.',
+      signature: 'MTSL – Mutemba Transportes e Serviços, Lda.',
+      signatureRole: '“A satisfação dos nossos clientes é a nossa prioridade” · Maputo, Moçambique',
+      whatsappBtn: 'Enviar Mensagem no WhatsApp',
+      closeBtn: 'Fechar',
+      footerLink: 'Boas Festas 2027',
+    },
     offlineNotice: 'Modo offline — a mostrar dados guardados no dispositivo.',
   },
 
@@ -1950,6 +2063,63 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       slideContactsTitle: 'Contacts & Quote Requests',
       whatsappBtn: 'Chat on WhatsApp',
     },
+    weather: {
+      kicker: 'Weather & corridors',
+      title: 'Live weather in Mozambique & regional routes',
+      subtitle:
+        'Check real-time weather conditions before planning interprovincial trips, cross-border transport, or construction and field operations.',
+      cityLabel: 'Select city / corridor',
+      refreshBtn: 'Refresh',
+      loadingText: 'Fetching live weather data...',
+      errorText: 'Unable to load the weather forecast right now.',
+      retryBtn: 'Try again',
+      updatedAtLabel: 'Updated at',
+      offlineCacheNote: 'Showing the latest forecast saved on this device.',
+      feelsLike: 'Feels like',
+      humidity: 'Humidity',
+      wind: 'Wind',
+      rainChance: 'Rain',
+      forecastTitle: '5-day forecast',
+      todayLabel: 'Today',
+      advisoryTitle: 'Road & operations advisory',
+      sourceNote: 'Live weather data provided via Open-Meteo.',
+      advisories: {
+        storm: 'Thunderstorm or heavy rain forecast: exercise extra caution, slow down, and avoid flooded crossings.',
+        rain: 'Potentially slippery roads and reduced visibility: keep extra braking distance and check wipers.',
+        fog: 'Fog or mist possible: drive with dipped headlights and stay alert along road shoulders.',
+        wind: 'Strong winds detected: take extra care with buses, high-sided trucks, and crane operations.',
+        heat: 'High temperatures expected: check tire pressure, engine cooling, and keep field teams hydrated.',
+        clear: 'Favorable conditions for road transport, interprovincial travel, and outdoor works.',
+      },
+      conditions: {
+        clear: 'Clear sky',
+        mainlyClear: 'Mostly clear',
+        partlyCloudy: 'Partly cloudy',
+        overcast: 'Overcast',
+        fog: 'Fog / Mist',
+        drizzle: 'Drizzle',
+        rain: 'Rain',
+        heavyRain: 'Heavy rain',
+        thunderstorm: 'Thunderstorm',
+        variable: 'Variable weather',
+      },
+    },
+    holiday: {
+      bannerText: 'Merry Christmas and a Prosperous New Year 2027!',
+      bannerCta: 'Read Message',
+      dismissLabel: 'Dismiss holiday greeting',
+      kicker: 'Season’s Greetings · 2026 / 2027',
+      title: 'Merry Christmas and a Prosperous New Year 2027',
+      greeting: 'Dear Clients, Partners, and Friends,',
+      p1: 'In this season of peace, unity, and gratitude, MTSL – Mutemba Transportes e Serviços, Lda. sincerely thanks you for the trust you placed in our team and services throughout the year.',
+      p2: 'We wish you, your family, and your organization a joyful Christmas filled with health and harmony, and a prosperous 2027 full of achievements, safe journeys, and continued success.',
+      p3: 'We remain committed to serving you with dedication, care, competence, responsibility, and quality across Mozambique and beyond.',
+      signature: 'MTSL – Mutemba Transportes e Serviços, Lda.',
+      signatureRole: '“Customer satisfaction is our priority” · Maputo, Mozambique',
+      whatsappBtn: 'Send Wishes on WhatsApp',
+      closeBtn: 'Close',
+      footerLink: 'Holiday Greeting 2027',
+    },
     offlineNotice: 'Offline mode — showing cached content on this device.',
   },
 
@@ -2801,6 +2971,63 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       slidePricingTitle: 'Tarifs de Référence (Meticais)',
       slideContactsTitle: 'Contacts et Demande de Devis',
       whatsappBtn: 'Discuter sur WhatsApp',
+    },
+    weather: {
+      kicker: 'Météo & axes routiers',
+      title: 'Prévisions météo au Mozambique et corridors',
+      subtitle:
+        'Consultez la météo en temps réel avant de planifier vos trajets interprovinciaux, déplacements transfrontaliers ou opérations de chantier.',
+      cityLabel: 'Choisir une ville / un corridor',
+      refreshBtn: 'Actualiser',
+      loadingText: 'Chargement des données météo en temps réel...',
+      errorText: 'Impossible de charger les prévisions météo pour le moment.',
+      retryBtn: 'Réessayer',
+      updatedAtLabel: 'Mis à jour à',
+      offlineCacheNote: 'Affichage des dernières données enregistrées sur cet appareil.',
+      feelsLike: 'Ressenti',
+      humidity: 'Humidité',
+      wind: 'Vent',
+      rainChance: 'Pluie',
+      forecastTitle: 'Prévisions sur 5 jours',
+      todayLabel: 'Aujourd’hui',
+      advisoryTitle: 'Conseil route et opérations',
+      sourceNote: 'Données météorologiques en temps réel via Open-Meteo.',
+      advisories: {
+        storm: 'Orage ou forte pluie prévue : redoublez de prudence, réduisez la vitesse et évitez les passages inondés.',
+        rain: 'Chaussée glissante et visibilité réduite : augmentez les distances de sécurité et vérifiez les essuie-glaces.',
+        fog: 'Risque de brouillard ou brume : roulez avec les feux de croisement allumés et restez vigilant.',
+        wind: 'Vents soutenus dans la zone : prudence pour les bus, camions hauts et opérations de levage.',
+        heat: 'Fortes chaleurs prévues : vérifiez pression des pneus, refroidissement moteur et hydratation des équipes.',
+        clear: 'Conditions favorables pour le transport routier, les trajets régionaux et les chantiers.',
+      },
+      conditions: {
+        clear: 'Ciel dégagé',
+        mainlyClear: 'Plutôt dégagé',
+        partlyCloudy: 'Partiellement nuageux',
+        overcast: 'Ciel couvert',
+        fog: 'Brume / Brouillard',
+        drizzle: 'Bruine',
+        rain: 'Pluie',
+        heavyRain: 'Forte pluie',
+        thunderstorm: 'Orage',
+        variable: 'Temps variable',
+      },
+    },
+    holiday: {
+      bannerText: 'Joyeux Noël et Bonne et Heureuse Année 2027 !',
+      bannerCta: 'Lire le Message',
+      dismissLabel: 'Fermer le bandeau des fêtes',
+      kicker: 'Vœux de Fin d’Année · 2026 / 2027',
+      title: 'Joyeux Noël et Bonne Année 2027',
+      greeting: 'Chers Clients, Partenaires et Amis,',
+      p1: 'En cette période de paix, de partage et de gratitude, MTSL – Mutemba Transportes e Serviços, Lda. vous remercie sincèrement pour la confiance accordée à notre équipe tout au long de l’année.',
+      p2: 'Nous vous souhaitons, ainsi qu’à vos familles et à vos équipes, un très Joyeux Noël rempli de santé et de sérénité, et une année 2027 prospère, riche en réussites et en trajets sûrs.',
+      p3: 'Nous restons pleinement engagés à vous servir avec dévouement, soin, compétence, responsabilité et qualité au Mozambique et au-delà.',
+      signature: 'MTSL – Mutemba Transportes e Serviços, Lda.',
+      signatureRole: '« La satisfaction de nos clients est notre priorité » · Maputo, Mozambique',
+      whatsappBtn: 'Envoyer un message WhatsApp',
+      closeBtn: 'Fermer',
+      footerLink: 'Vœux 2027',
     },
     offlineNotice: 'Mode hors ligne — affichage du contenu enregistré.',
   },
