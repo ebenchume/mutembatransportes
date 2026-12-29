@@ -7,6 +7,7 @@ import type {
 import {
   MEDIA_ASSETS,
   MTSL_CONTACT,
+  REAL_PHOTOS,
 } from './mtslData';
 
 export type Language = 'pt' | 'en' | 'fr';
@@ -440,8 +441,8 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           subtitle: 'Traslados e deslocações urbanas',
           description:
             'Alternativa prática para transporte executivo de pequenos grupos, apoio a aeroportos e mobilidade diária em Maputo e arredores.',
-          image: MEDIA_ASSETS.coaster,
-          imagePosition: 'left center',
+          image: MEDIA_ASSETS.minibus,
+          imagePosition: 'center center',
         },
         {
           id: 'suv-executivo',
@@ -491,22 +492,153 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       items: [
         {
           id: 'grua',
-          title: 'Grua',
+          title: 'Grua Móvel (Liebherr 30 t)',
           category: 'Elevação pesada',
           subtitle: 'Içamento e montagem industrial',
           description:
-            'Movimentação controlada de estruturas metálicas, contentores e cargas pesadas em obras civis e projectos industriais.',
-          artwork: 'crane',
+            'Grua móvel Liebherr de 30 toneladas para movimentação controlada de estruturas metálicas, contentores e cargas pesadas em obras civis e projectos industriais.',
+          image: REAL_PHOTOS.gruaLiebherr,
+          imagePosition: 'center center',
         },
         {
           id: 'escavadora',
-          title: 'Escavadora',
+          title: 'Escavadoras (XCMG XE215C)',
           category: 'Movimentação de terras',
           subtitle: 'Escavação e abertura de valas',
           description:
             'Equipamento hidráulico sobre rastos para terraplenagem, drenagens, fundações e apoio em pedreiras e minas.',
-          image: MEDIA_ASSETS.machinery,
-          imagePosition: 'left center',
+          image: REAL_PHOTOS.escavadorasXcmg,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'motoniveladora',
+          title: 'Motoniveladora (XCMG)',
+          category: 'Terraplenagem e estradas',
+          subtitle: 'Nivelamento e abertura de acessos',
+          description:
+            'Motoniveladora de alto desempenho para regularização de sub-bases, estradas e plataformas de obra.',
+          image: REAL_PHOTOS.motoniveladoraXcmg,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'motoniveladora-escarificador',
+          title: 'Motoniveladora — Escarificador',
+          category: 'Preparação de solo',
+          subtitle: 'Desagregação de terrenos duros',
+          description:
+            'Vista traseira do escarificador hidráulico da motoniveladora XCMG, ideal para solos compactados e estradas de terra.',
+          image: REAL_PHOTOS.motoniveladoraTraseira,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'pa-carregadora',
+          title: 'Pá-Carregadora (XCMG XC958)',
+          category: 'Carregamento pesado',
+          subtitle: 'Agregados, terras e inertes',
+          description:
+            'Pá-carregadora frontal robusta para carregamento rápido de camiões basculantes em estaleiros e frentes mineiras.',
+          image: REAL_PHOTOS.paCarregadoraXcmg,
+          imagePosition: 'center 35%',
+        },
+        {
+          id: 'camiao-basculante',
+          title: 'Camião Basculante (Shacman)',
+          category: 'Transporte de agregados',
+          subtitle: '4 eixos · Inertes, solos e escombros',
+          description:
+            'Camião basculante pesado de quatro eixos para escoamento e fornecimento contínuo de materiais em obra e mineração.',
+          image: REAL_PHOTOS.camiaoBasculanteShacman,
+          imagePosition: 'center 60%',
+        },
+        {
+          id: 'empilhadores',
+          title: 'Empilhador / Reach Stacker (XCMG)',
+          category: 'Armazém e portos',
+          subtitle: 'Movimentação de contentores e carga',
+          description:
+            'Reach Stacker XCMG XC54531K para empilhamento e manuseamento seguro de contentores e cargas pesadas em pátios logísticos.',
+          image: REAL_PHOTOS.reachStackerXcmg,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'plataformas-elevatorias',
+          title: 'Plataformas Elevatórias (Haulotte / Manitou)',
+          category: 'Trabalho em altura',
+          subtitle: 'Manutenção e montagem segura',
+          description:
+            'Acesso articulado e estável para intervenções em fachadas, armazéns, iluminação industrial e estruturas elevadas.',
+          image: REAL_PHOTOS.plataformasElevatorias,
+          imagePosition: 'center 35%',
+        },
+        {
+          id: 'camiao-caixa-aberta',
+          title: 'Camião de Carga (Hino 500)',
+          category: 'Logística nacional e regional',
+          subtitle: 'Caixa aberta · Transporte de materiais',
+          description:
+            'Hino 500 1324 de caixa aberta preparado para entregas de materiais de construção, equipamentos e carga geral.',
+          image: REAL_PHOTOS.hinoCaixaAberta,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'camiao-furgao-aluminio',
+          title: 'Camião Furgão (Fuso Fighter)',
+          category: 'Carga fechada e segura',
+          subtitle: 'Carroçaria em alumínio',
+          description:
+            'Protege mercadorias e equipamentos contra chuva e poeira em rotas urbanas, interprovinciais e transfronteiriças.',
+          image: REAL_PHOTOS.fusoFurgao,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'camiao-asa-gaivota',
+          title: 'Camião Lateral Aberto (Fuso Fighter)',
+          category: 'Carga e descarga rápida',
+          subtitle: 'Sistema asa-de-gaivota',
+          description:
+            'Permite acesso lateral amplo para carregamento ágil de paletes e mercadorias em estaleiros e armazéns.',
+          image: REAL_PHOTOS.fusoAsaGaivota,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'camiao-bau-pesado',
+          title: 'Camião Baú Pesado (3 Eixos)',
+          category: 'Transporte de grandes volumes',
+          subtitle: 'Carga fechada de longa distância',
+          description:
+            'Camião de três eixos vocacionado para mudanças empresariais, logística seca e distribuição regional.',
+          image: REAL_PHOTOS.camiaoBauPesado,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'semi-reboque-simba',
+          title: 'Semi-Reboque de Carga (3 Eixos)',
+          category: 'Transporte pesado rodoviário',
+          subtitle: 'Plataforma aberta com taipais',
+          description:
+            'Semi-reboque reforçado de três eixos para transporte de grandes volumes de materiais e equipamentos.',
+          image: REAL_PHOTOS.semiReboqueSimba,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'camiao-frigorifico',
+          title: 'Camião Frigorífico (Toyota Dyna)',
+          category: 'Cadeia de frio',
+          subtitle: 'Transporte refrigerado de bens',
+          description:
+            'Ideal para alimentos, bebidas e produtos sensíveis à temperatura em distribuição urbana e regional.',
+          image: REAL_PHOTOS.toyotaDynaFrigorifico,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'compactador-residuos',
+          title: 'Camião Compactador (XCMG)',
+          category: 'Higiene e gestão de resíduos',
+          subtitle: 'Recolha e compactação urbana',
+          description:
+            'Equipamento especializado para serviços de limpeza urbana, condomínios, indústrias e empreitadas ambientais.',
+          image: REAL_PHOTOS.compactadorResiduos,
+          imagePosition: 'center center',
         },
         {
           id: 'cilindro-compactador',
@@ -516,16 +648,6 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           description:
             'Preparação uniforme de sub-bases, estradas, plataformas logísticas e áreas de estacionamento pesado.',
           artwork: 'roller',
-        },
-        {
-          id: 'camiao-basculante',
-          title: 'Camião Basculante',
-          category: 'Transporte de agregados',
-          subtitle: 'Inertes, solos e escombros',
-          description:
-            'Basculamento hidráulico eficiente para escoamento e fornecimento contínuo de materiais em obra e mineração.',
-          image: MEDIA_ASSETS.machinery,
-          imagePosition: 'right center',
         },
         {
           id: 'camiao-articulado',
@@ -544,33 +666,6 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           description:
             'Equipamento versátil para saneamento, pequenos cortes, carregamento de camiões e manutenção de estradas.',
           artwork: 'backhoe',
-        },
-        {
-          id: 'empilhadores',
-          title: 'Empilhadores',
-          category: 'Armazém e logística',
-          subtitle: 'Carga e descarga paletizada',
-          description:
-            'Movimentação segura de paletes e mercadorias em estaleiros, armazéns industriais e operações portuárias.',
-          artwork: 'forklift',
-        },
-        {
-          id: 'camioes-carga',
-          title: 'Camiões de Carga',
-          category: 'Logística nacional e regional',
-          subtitle: 'Transporte rodoviário de bens',
-          description:
-            'Soluções de carga geral e equipamentos para entregas interprovinciais e rotas transfronteiriças.',
-          artwork: 'cargo-truck',
-        },
-        {
-          id: 'plataformas-elevatorias',
-          title: 'Plataformas Elevatórias',
-          category: 'Trabalho em altura',
-          subtitle: 'Manutenção e montagem segura',
-          description:
-            'Acesso estável para intervenções em fachadas, armazéns, iluminação industrial e estruturas elevadas.',
-          artwork: 'aerial-lift',
         },
       ],
     },
@@ -1020,8 +1115,8 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           subtitle: 'Transfers & urban mobility',
           description:
             'Practical option for small-group executive transport, airport transfers and daily travel across Maputo.',
-          image: MEDIA_ASSETS.coaster,
-          imagePosition: 'left center',
+          image: MEDIA_ASSETS.minibus,
+          imagePosition: 'center center',
         },
         {
           id: 'suv-executivo',
@@ -1071,22 +1166,153 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       items: [
         {
           id: 'grua',
-          title: 'Crane',
+          title: 'Mobile Crane (Liebherr 30 t)',
           category: 'Heavy lifting',
           subtitle: 'Industrial hoisting & assembly',
           description:
-            'Controlled lifting of steel structures, containers and heavy loads on civil and industrial sites.',
-          artwork: 'crane',
+            '30-tonne Liebherr mobile crane for controlled lifting of steel structures, containers and heavy loads on civil and industrial sites.',
+          image: REAL_PHOTOS.gruaLiebherr,
+          imagePosition: 'center center',
         },
         {
           id: 'escavadora',
-          title: 'Excavator',
+          title: 'Excavators (XCMG XE215C)',
           category: 'Earthmoving',
           subtitle: 'Digging & trenching',
           description:
-            'Tracked hydraulic excavator for grading, drainage, foundations and quarry/mining support.',
-          image: MEDIA_ASSETS.machinery,
-          imagePosition: 'left center',
+            'Tracked hydraulic excavators for grading, drainage, foundations and quarry/mining support.',
+          image: REAL_PHOTOS.escavadorasXcmg,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'motoniveladora',
+          title: 'Motor Grader (XCMG)',
+          category: 'Grading & roads',
+          subtitle: 'Surface leveling & site access',
+          description:
+            'High-performance motor grader for sub-base finishing, road shaping and site platforms.',
+          image: REAL_PHOTOS.motoniveladoraXcmg,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'motoniveladora-escarificador',
+          title: 'Motor Grader — Ripper View',
+          category: 'Soil preparation',
+          subtitle: 'Breaking compacted terrain',
+          description:
+            'Rear hydraulic ripper attachment on the XCMG motor grader, ideal for hard soils and unpaved roads.',
+          image: REAL_PHOTOS.motoniveladoraTraseira,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'pa-carregadora',
+          title: 'Wheel Loader (XCMG XC958)',
+          category: 'Heavy loading',
+          subtitle: 'Aggregates, soil & bulk material',
+          description:
+            'Robust front wheel loader for rapid loading of tipper trucks across construction and mining sites.',
+          image: REAL_PHOTOS.paCarregadoraXcmg,
+          imagePosition: 'center 35%',
+        },
+        {
+          id: 'camiao-basculante',
+          title: 'Tipper Truck (Shacman)',
+          category: 'Aggregate hauling',
+          subtitle: '4 axles · Soil, gravel & debris',
+          description:
+            'Heavy 4-axle tipper truck built for continuous material hauling across civil and mining projects.',
+          image: REAL_PHOTOS.camiaoBasculanteShacman,
+          imagePosition: 'center 60%',
+        },
+        {
+          id: 'empilhadores',
+          title: 'Reach Stacker / Forklift (XCMG)',
+          category: 'Warehouse & ports',
+          subtitle: 'Container & heavy cargo handling',
+          description:
+            'XCMG XC54531K reach stacker for safe stacking and handling of containers and heavy freight in logistics yards.',
+          image: REAL_PHOTOS.reachStackerXcmg,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'plataformas-elevatorias',
+          title: 'Aerial Platforms (Haulotte / Manitou)',
+          category: 'Work at height',
+          subtitle: 'Safe maintenance & mounting',
+          description:
+            'Stable boom lifts for facade upkeep, warehouse lighting, industrial installations and elevated works.',
+          image: REAL_PHOTOS.plataformasElevatorias,
+          imagePosition: 'center 35%',
+        },
+        {
+          id: 'camiao-caixa-aberta',
+          title: 'Flatbed Truck (Hino 500)',
+          category: 'National & regional freight',
+          subtitle: 'Open deck · Building materials',
+          description:
+            'Hino 500 1324 open-deck cargo truck suited for construction supplies, equipment and general freight.',
+          image: REAL_PHOTOS.hinoCaixaAberta,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'camiao-furgao-aluminio',
+          title: 'Box Truck (Fuso Fighter)',
+          category: 'Enclosed secure freight',
+          subtitle: 'Aluminum cargo body',
+          description:
+            'Protects merchandise and equipment from rain and dust on urban, interprovincial and cross-border routes.',
+          image: REAL_PHOTOS.fusoFurgao,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'camiao-asa-gaivota',
+          title: 'Wing-Body Truck (Fuso Fighter)',
+          category: 'Fast loading & unloading',
+          subtitle: 'Side-opening gull-wing doors',
+          description:
+            'Wide side access for fast pallet loading and unloading at yards and warehouses.',
+          image: REAL_PHOTOS.fusoAsaGaivota,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'camiao-bau-pesado',
+          title: 'Heavy Box Truck (3 Axles)',
+          category: 'High-volume freight',
+          subtitle: 'Long-haul enclosed transport',
+          description:
+            'Three-axle box truck dedicated to corporate relocations, dry cargo and regional distribution.',
+          image: REAL_PHOTOS.camiaoBauPesado,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'semi-reboque-simba',
+          title: 'Cargo Semi-Trailer (3 Axles)',
+          category: 'Heavy road transport',
+          subtitle: 'Drop-side flatbed trailer',
+          description:
+            'Reinforced three-axle semi-trailer for large volumes of construction materials and equipment.',
+          image: REAL_PHOTOS.semiReboqueSimba,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'camiao-frigorifico',
+          title: 'Refrigerated Truck (Toyota Dyna)',
+          category: 'Cold chain logistics',
+          subtitle: 'Temperature-controlled transport',
+          description:
+            'Ideal for food, beverages and temperature-sensitive goods across urban and regional distribution.',
+          image: REAL_PHOTOS.toyotaDynaFrigorifico,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'compactador-residuos',
+          title: 'Waste Compactor Truck (XCMG)',
+          category: 'Hygiene & waste management',
+          subtitle: 'Urban collection & compaction',
+          description:
+            'Specialized unit for municipal hygiene, condominiums, industrial sites and environmental operations.',
+          image: REAL_PHOTOS.compactadorResiduos,
+          imagePosition: 'center center',
         },
         {
           id: 'cilindro-compactador',
@@ -1096,16 +1322,6 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           description:
             'Uniform preparation of sub-bases, roads, logistics yards and heavy parking surfaces.',
           artwork: 'roller',
-        },
-        {
-          id: 'camiao-basculante',
-          title: 'Tipper Truck',
-          category: 'Aggregate hauling',
-          subtitle: 'Soil, gravel & debris',
-          description:
-            'Efficient hydraulic dumping for continuous material hauling across construction and mining sites.',
-          image: MEDIA_ASSETS.machinery,
-          imagePosition: 'right center',
         },
         {
           id: 'camiao-articulado',
@@ -1124,33 +1340,6 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           description:
             'Versatile unit for utilities, trenching, truck loading and road maintenance.',
           artwork: 'backhoe',
-        },
-        {
-          id: 'empilhadores',
-          title: 'Forklifts',
-          category: 'Warehouse & logistics',
-          subtitle: 'Pallet loading & unloading',
-          description:
-            'Safe handling of pallets and cargo across yards, industrial warehouses and port operations.',
-          artwork: 'forklift',
-        },
-        {
-          id: 'camioes-carga',
-          title: 'Cargo Trucks',
-          category: 'National & regional freight',
-          subtitle: 'Road goods transport',
-          description:
-            'General freight and equipment transport for interprovincial deliveries and cross-border routes.',
-          artwork: 'cargo-truck',
-        },
-        {
-          id: 'plataformas-elevatorias',
-          title: 'Aerial Work Platforms',
-          category: 'Work at height',
-          subtitle: 'Safe maintenance & mounting',
-          description:
-            'Stable access for facade upkeep, warehouse lighting, industrial installations and elevated works.',
-          artwork: 'aerial-lift',
         },
       ],
     },
@@ -1599,8 +1788,8 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           subtitle: 'Transferts et mobilité urbaine',
           description:
             'Solution pratique pour petits groupes, transferts aéroport et déplacements quotidiens à Maputo.',
-          image: MEDIA_ASSETS.coaster,
-          imagePosition: 'left center',
+          image: MEDIA_ASSETS.minibus,
+          imagePosition: 'center center',
         },
         {
           id: 'suv-executivo',
@@ -1650,22 +1839,153 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       items: [
         {
           id: 'grua',
-          title: 'Grue',
+          title: 'Grue Mobile (Liebherr 30 t)',
           category: 'Levage lourd',
           subtitle: 'Levage & montage industriel',
           description:
-            'Manutention contrôlée de structures métalliques, conteneurs et charges lourdes.',
-          artwork: 'crane',
+            'Grue mobile Liebherr de 30 tonnes pour la manutention contrôlée de structures métalliques, conteneurs et charges lourdes.',
+          image: REAL_PHOTOS.gruaLiebherr,
+          imagePosition: 'center center',
         },
         {
           id: 'escavadora',
-          title: 'Pelleteuse',
+          title: 'Pelleteuses (XCMG XE215C)',
           category: 'Terrassement',
           subtitle: 'Excavation & tranchées',
           description:
-            'Pelle hydraulique sur chenilles pour terrassement, drainage, fondations et carrières.',
-          image: MEDIA_ASSETS.machinery,
-          imagePosition: 'left center',
+            'Pelles hydrauliques sur chenilles pour terrassement, drainage, fondations et carrières.',
+          image: REAL_PHOTOS.escavadorasXcmg,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'motoniveladora',
+          title: 'Niveleuse (XCMG)',
+          category: 'Terrassement et voirie',
+          subtitle: 'Nivellement & pistes d’accès',
+          description:
+            'Niveleuse performante pour la préparation des couches de forme, routes et plateformes de chantier.',
+          image: REAL_PHOTOS.motoniveladoraXcmg,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'motoniveladora-escarificador',
+          title: 'Niveleuse — Ripper Arrière',
+          category: 'Préparation des sols',
+          subtitle: 'Ameublissement des sols durs',
+          description:
+            'Dents de ripper hydraulique sur la niveleuse XCMG pour sols compactés et pistes en terre.',
+          image: REAL_PHOTOS.motoniveladoraTraseira,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'pa-carregadora',
+          title: 'Chargeuse (XCMG XC958)',
+          category: 'Chargement lourd',
+          subtitle: 'Granulats, terres & matériaux',
+          description:
+            'Chargeuse frontale robuste pour le chargement rapide des camions-bennes sur chantier et en mine.',
+          image: REAL_PHOTOS.paCarregadoraXcmg,
+          imagePosition: 'center 35%',
+        },
+        {
+          id: 'camiao-basculante',
+          title: 'Camion-Benne (Shacman)',
+          category: 'Transport de matériaux',
+          subtitle: '4 essieux · Terre, granulats & déblais',
+          description:
+            'Camion-benne 4 essieux pour l’évacuation et l’approvisionnement continu sur chantier et site minier.',
+          image: REAL_PHOTOS.camiaoBasculanteShacman,
+          imagePosition: 'center 60%',
+        },
+        {
+          id: 'empilhadores',
+          title: 'Reach Stacker (XCMG)',
+          category: 'Entrepôt & ports',
+          subtitle: 'Manutention de conteneurs',
+          description:
+            'Reach Stacker XCMG XC54531K pour l’empilage et la manutention sûre de conteneurs et charges lourdes.',
+          image: REAL_PHOTOS.reachStackerXcmg,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'plataformas-elevatorias',
+          title: 'Nacelles Élévatrices (Haulotte / Manitou)',
+          category: 'Travail en hauteur',
+          subtitle: 'Maintenance & montage sécurisé',
+          description:
+            'Accès stable pour façades, éclairages industriels et interventions en hauteur.',
+          image: REAL_PHOTOS.plataformasElevatorias,
+          imagePosition: 'center 35%',
+        },
+        {
+          id: 'camiao-caixa-aberta',
+          title: 'Camion Plateau (Hino 500)',
+          category: 'Logistique nationale & régionale',
+          subtitle: 'Caisse ouverte · Matériaux',
+          description:
+            'Hino 500 1324 à plateau ouvert pour matériaux de construction, équipements et fret général.',
+          image: REAL_PHOTOS.hinoCaixaAberta,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'camiao-furgao-aluminio',
+          title: 'Camion Fourgon (Fuso Fighter)',
+          category: 'Fret fermé sécurisé',
+          subtitle: 'Caisse aluminium',
+          description:
+            'Protège marchandises et équipements contre pluie et poussière sur trajets nationaux et transfrontaliers.',
+          image: REAL_PHOTOS.fusoFurgao,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'camiao-asa-gaivota',
+          title: 'Camion Ouverture Latérale (Fuso)',
+          category: 'Chargement rapide',
+          subtitle: 'Portes latérales relevables',
+          description:
+            'Large accès latéral pour chargement et déchargement rapides de palettes en entrepôt.',
+          image: REAL_PHOTOS.fusoAsaGaivota,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'camiao-bau-pesado',
+          title: 'Camion Fourgon Lourd (3 Essieux)',
+          category: 'Gros volumes',
+          subtitle: 'Longue distance fermé',
+          description:
+            'Camion 3 essieux dédié aux déménagements d’entreprise, fret sec et distribution régionale.',
+          image: REAL_PHOTOS.camiaoBauPesado,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'semi-reboque-simba',
+          title: 'Semi-Remorque (3 Essieux)',
+          category: 'Transport routier lourd',
+          subtitle: 'Plateau ouvert à ridelles',
+          description:
+            'Semi-remorque renforcée de 3 essieux pour gros volumes de matériaux et d’équipements.',
+          image: REAL_PHOTOS.semiReboqueSimba,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'camiao-frigorifico',
+          title: 'Camion Frigorifique (Toyota Dyna)',
+          category: 'Chaîne du froid',
+          subtitle: 'Transport réfrigéré',
+          description:
+            'Idéal pour produits alimentaires, boissons et marchandises sensibles à la température.',
+          image: REAL_PHOTOS.toyotaDynaFrigorifico,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'compactador-residuos',
+          title: 'Benne Compacteuse (XCMG)',
+          category: 'Hygiène & déchets',
+          subtitle: 'Collecte et compactage urbain',
+          description:
+            'Unité spécialisée pour la propreté urbaine, copropriétés, industries et projets environnementaux.',
+          image: REAL_PHOTOS.compactadorResiduos,
+          imagePosition: 'center center',
         },
         {
           id: 'cilindro-compactador',
@@ -1675,16 +1995,6 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           description:
             'Préparation homogène des routes, plateformes logistiques et aires de stationnement.',
           artwork: 'roller',
-        },
-        {
-          id: 'camiao-basculante',
-          title: 'Camion-Benne',
-          category: 'Transport de matériaux',
-          subtitle: 'Terre, granulats & déblais',
-          description:
-            'Bennage hydraulique efficace pour l’évacuation et l’approvisionnement sur chantier.',
-          image: MEDIA_ASSETS.machinery,
-          imagePosition: 'right center',
         },
         {
           id: 'camiao-articulado',
@@ -1703,33 +2013,6 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           description:
             'Équipement polyvalent pour voirie, tranchées et chargement rapide de camions.',
           artwork: 'backhoe',
-        },
-        {
-          id: 'empilhadores',
-          title: 'Chariots Élévateurs',
-          category: 'Entrepôt & logistique',
-          subtitle: 'Manutention palettisée',
-          description:
-            'Manutention sûre de palettes et marchandises en entrepôts, chantiers et ports.',
-          artwork: 'forklift',
-        },
-        {
-          id: 'camioes-carga',
-          title: 'Camions de Fret',
-          category: 'Logistique nationale & régionale',
-          subtitle: 'Transport routier de marchandises',
-          description:
-            'Solutions de fret général pour livraisons interprovinciales et liaisons transfrontalières.',
-          artwork: 'cargo-truck',
-        },
-        {
-          id: 'plataformas-elevatorias',
-          title: 'Nacelles Élévatrices',
-          category: 'Travail en hauteur',
-          subtitle: 'Maintenance & montage sécurisé',
-          description:
-            'Accès stable pour façades, éclairages industriels et interventions en hauteur.',
-          artwork: 'aerial-lift',
         },
       ],
     },

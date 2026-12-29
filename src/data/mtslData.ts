@@ -1,7 +1,6 @@
 import coachBusImg from '../assets/images/fleet_coach_bus_1798530978308.jpg';
 import coasterMinibusImg from '../assets/images/fleet_coaster_minibus_1798530979054.jpg';
 import suvPickupImg from '../assets/images/fleet_suv_pickup_1798530979108.jpg';
-import machineryImg from '../assets/images/machinery_construction_1798530979068.jpg';
 import cleaningImg from '../assets/images/service_facility_cleaning_1798530980102.jpg';
 
 export const MTSL_CONTACT = {
@@ -17,11 +16,33 @@ export const MTSL_CONTACT = {
   mapCoords: { lat: -25.9675, lon: 32.5735 },
 };
 
+const FLEET_BASE = `${import.meta.env.BASE_URL}fleet/`;
+
+export const REAL_PHOTOS = {
+  coasterTrio: `${FLEET_BASE}coaster-trio.jpg`,
+  fusoFurgao: `${FLEET_BASE}fuso-furgao.jpg`,
+  fusoAsaGaivota: `${FLEET_BASE}fuso-asa-gaivota.jpg`,
+  camiaoBauPesado: `${FLEET_BASE}camiao-bau-pesado.jpg`,
+  hinoCaixaAberta: `${FLEET_BASE}hino-caixa-aberta.jpg`,
+  semiReboqueSimba: `${FLEET_BASE}semi-reboque-simba.jpg`,
+  toyotaDynaFrigorifico: `${FLEET_BASE}toyota-dyna-frigorifico.jpg`,
+  compactadorResiduos: `${FLEET_BASE}compactador-residuos.jpg`,
+  escavadorasXcmg: `${FLEET_BASE}escavadoras-xcmg.jpg`,
+  motoniveladoraXcmg: `${FLEET_BASE}motoniveladora-xcmg.jpg`,
+  motoniveladoraTraseira: `${FLEET_BASE}motoniveladora-traseira.jpg`,
+  paCarregadoraXcmg: `${FLEET_BASE}pa-carregadora-xcmg.jpg`,
+  camiaoBasculanteShacman: `${FLEET_BASE}camiao-basculante-shacman.jpg`,
+  reachStackerXcmg: `${FLEET_BASE}reach-stacker-xcmg.jpg`,
+  plataformasElevatorias: `${FLEET_BASE}plataformas-elevatorias.jpg`,
+  gruaLiebherr: `${FLEET_BASE}grua-liebherr.jpg`,
+};
+
 export const MEDIA_ASSETS = {
   heroCoach: coachBusImg,
-  coaster: coasterMinibusImg,
+  coaster: REAL_PHOTOS.coasterTrio,
+  minibus: coasterMinibusImg,
   suvPickup: suvPickupImg,
-  machinery: machineryImg,
+  machinery: REAL_PHOTOS.escavadorasXcmg,
   cleaning: cleaningImg,
 };
 
@@ -290,8 +311,8 @@ export const MACHINERY_ITEMS: GalleryItem[] = [
     subtitle: 'Escavação e abertura de valas',
     description:
       'Equipamento hidráulico sobre rastos para terraplenagem, drenagens, fundações e apoio em pedreiras e minas.',
-    image: machineryImg,
-    imagePosition: 'left center',
+    image: REAL_PHOTOS.escavadorasXcmg,
+    imagePosition: 'center center',
   },
   {
     id: 'cilindro-compactador',
@@ -309,8 +330,8 @@ export const MACHINERY_ITEMS: GalleryItem[] = [
     subtitle: 'Inertes, solos e escombros',
     description:
       'Basculamento hidráulico eficiente para escoamento e fornecimento contínuo de materiais em obra e mineração.',
-    image: machineryImg,
-    imagePosition: 'right center',
+    image: REAL_PHOTOS.camiaoBasculanteShacman,
+    imagePosition: 'center 60%',
   },
   {
     id: 'camiao-articulado',
