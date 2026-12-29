@@ -443,7 +443,7 @@ export default function App() {
 
       {/* 13. RODAPÉ */}
       <footer className="border-t border-slate-200 bg-[#0A1E3D] text-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 sm:pb-12 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
             <div className="md:col-span-5">
               <BrandMark inverted />
@@ -503,9 +503,18 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between sm:pr-40">
             <p>© MTSL – Mutemba Transportes e Serviços, Lda.</p>
-            <p>Desenvolvido por echpro, ei.</p>
+            <p>
+              Desenvolvido por:{' '}
+              <a
+                href="mailto:ebenchume@sapo.mz"
+                aria-label="Contactar echpro, ei. por email"
+                className="text-inherit no-underline hover:text-inherit focus:outline-none focus-visible:ring-1 focus-visible:ring-white/60 rounded"
+              >
+                echpro, ei.
+              </a>
+            </p>
           </div>
         </div>
       </footer>
