@@ -63,7 +63,7 @@ export default defineConfig(() => {
               options: {
                 cacheName: 'mtsl-fleet-photos',
                 expiration: {
-                  maxEntries: 40,
+                  maxEntries: 60,
                   maxAgeSeconds: 60 * 60 * 24 * 30,
                 },
                 cacheableResponse: {

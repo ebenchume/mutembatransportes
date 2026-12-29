@@ -149,9 +149,9 @@ export default function App() {
         <section id="inicio" className="relative isolate overflow-hidden bg-[#0F2D59]">
           <img
             src={MEDIA_ASSETS.heroCoach}
-            alt="MTSL executive coach bus"
+            alt="Frota de viaturas Toyota Coaster da MTSL em Maputo"
             referrerPolicy="no-referrer"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover object-[center_45%]"
           />
           <div
             aria-hidden="true"

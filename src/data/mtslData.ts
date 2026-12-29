@@ -1,6 +1,3 @@
-import coachBusImg from '../assets/images/fleet_coach_bus_1798530978308.jpg';
-import coasterMinibusImg from '../assets/images/fleet_coaster_minibus_1798530979054.jpg';
-import suvPickupImg from '../assets/images/fleet_suv_pickup_1798530979108.jpg';
 import cleaningImg from '../assets/images/service_facility_cleaning_1798530980102.jpg';
 
 export const MTSL_CONTACT = {
@@ -19,6 +16,7 @@ export const MTSL_CONTACT = {
 const FLEET_BASE = `${import.meta.env.BASE_URL}fleet/`;
 
 export const REAL_PHOTOS = {
+  // Batch 1 (trucks & machinery)
   coasterTrio: `${FLEET_BASE}coaster-trio.jpg`,
   fusoFurgao: `${FLEET_BASE}fuso-furgao.jpg`,
   fusoAsaGaivota: `${FLEET_BASE}fuso-asa-gaivota.jpg`,
@@ -35,14 +33,38 @@ export const REAL_PHOTOS = {
   reachStackerXcmg: `${FLEET_BASE}reach-stacker-xcmg.jpg`,
   plataformasElevatorias: `${FLEET_BASE}plataformas-elevatorias.jpg`,
   gruaLiebherr: `${FLEET_BASE}grua-liebherr.jpg`,
+  // Batch 2 (enhanced real fleet & machinery photos)
+  coasterFrota: `${FLEET_BASE}coaster-frota.jpg`,
+  autocarroClumber: `${FLEET_BASE}autocarro-clumber.jpg`,
+  autocarroInterprovincial: `${FLEET_BASE}autocarro-interprovincial.jpg`,
+  autocarroMarcopolo: `${FLEET_BASE}autocarro-marcopolo.jpg`,
+  autocarroInterior: `${FLEET_BASE}autocarro-interior.jpg`,
+  quantumPrata: `${FLEET_BASE}quantum-prata.jpg`,
+  quantumDupla: `${FLEET_BASE}quantum-dupla.jpg`,
+  suvLandCruiser300: `${FLEET_BASE}suv-land-cruiser-300.jpg`,
+  suvPradoPreto: `${FLEET_BASE}suv-prado-preto.jpg`,
+  suvLandCruiserPrata: `${FLEET_BASE}suv-land-cruiser-prata.jpg`,
+  pickupHiluxLegend: `${FLEET_BASE}pickup-hilux-legend.jpg`,
+  pickupMazdaBt50: `${FLEET_BASE}pickup-mazda-bt50.jpg`,
+  mercedesClasseC: `${FLEET_BASE}mercedes-classe-c.jpg`,
+  mercedesClasseE: `${FLEET_BASE}mercedes-classe-e.jpg`,
+  limousineEventos: `${FLEET_BASE}limousine-eventos.jpg`,
+  mercedesEventos: `${FLEET_BASE}mercedes-eventos.jpg`,
+  escavadorasXcmgLado: `${FLEET_BASE}escavadoras-xcmg-lado.jpg`,
+  retroescavadoraXcmg: `${FLEET_BASE}retroescavadora-xcmg.jpg`,
+  cilindroXcmg: `${FLEET_BASE}cilindro-xcmg.jpg`,
+  shacmanM440: `${FLEET_BASE}shacman-m440.jpg`,
+  reboqueLowbed: `${FLEET_BASE}reboque-lowbed.jpg`,
+  tractorYto: `${FLEET_BASE}tractor-yto.jpg`,
+  empilhadoresDoosan: `${FLEET_BASE}empilhadores-doosan.jpg`,
 };
 
 export const MEDIA_ASSETS = {
-  heroCoach: coachBusImg,
-  coaster: REAL_PHOTOS.coasterTrio,
-  minibus: coasterMinibusImg,
-  suvPickup: suvPickupImg,
-  machinery: REAL_PHOTOS.escavadorasXcmg,
+  heroCoach: REAL_PHOTOS.coasterFrota,
+  coaster: REAL_PHOTOS.coasterFrota,
+  minibus: REAL_PHOTOS.quantumPrata,
+  suvPickup: REAL_PHOTOS.pickupHiluxLegend,
+  machinery: REAL_PHOTOS.escavadorasXcmgLado,
   cleaning: cleaningImg,
 };
 
@@ -220,7 +242,7 @@ export const FLEET_ITEMS: GalleryItem[] = [
     subtitle: 'Longa distância e transporte colectivo',
     description:
       'Concebido para transporte de colaboradores, delegações e viagens interprovinciais ou além-fronteiras com conforto e espaço de bagagem.',
-    image: coachBusImg,
+    image: REAL_PHOTOS.autocarroInterprovincial,
     imagePosition: 'center center',
   },
   {
@@ -230,17 +252,17 @@ export const FLEET_ITEMS: GalleryItem[] = [
     subtitle: 'Operações de grande volume',
     description:
       'Solução de elevada capacidade para turnos empresariais, grandes eventos e deslocações colectivas programadas em todo o país.',
-    image: coachBusImg,
-    imagePosition: 'right center',
+    image: REAL_PHOTOS.autocarroClumber,
+    imagePosition: 'center center',
   },
   {
     id: 'coaster',
-    title: 'Viatura Coaster',
+    title: 'Frota Toyota Coaster',
     category: 'Minibus',
     subtitle: 'Serviço diário e mensal',
     description:
       'Ideal para equipas de empresas, escolas, conferências e circuitos urbanos ou regionais com fácil acesso e eficiência operacional.',
-    image: coasterMinibusImg,
+    image: REAL_PHOTOS.coasterFrota,
     imagePosition: 'center center',
   },
   {
@@ -250,47 +272,48 @@ export const FLEET_ITEMS: GalleryItem[] = [
     subtitle: 'Traslados e deslocações urbanas',
     description:
       'Alternativa prática para transporte executivo de pequenos grupos, apoio a aeroportos e mobilidade diária em Maputo e arredores.',
-    image: coasterMinibusImg,
-    imagePosition: 'left center',
+    image: REAL_PHOTOS.quantumPrata,
+    imagePosition: 'center center',
   },
   {
     id: 'suv-executivo',
-    title: 'SUV Executivo (Fortuner / Prado)',
+    title: 'SUV Executivo (Land Cruiser / Prado)',
     category: 'SUV',
     subtitle: 'Direcção, protocolo e terreno misto',
     description:
       'Conforto superior para deslocações executivas, recepção de delegações e viagens nacionais em estrada asfaltada ou picada.',
-    image: suvPickupImg,
-    imagePosition: 'right center',
+    image: REAL_PHOTOS.suvLandCruiser300,
+    imagePosition: 'center 60%',
   },
   {
     id: 'pickup-dupla',
-    title: 'Pick-up 4x4 Cabine Dupla',
+    title: 'Pick-up 4x4 Toyota Hilux Legend',
     category: 'Pick-ups',
     subtitle: 'Equipa e carga operacional',
     description:
       'Preparada para projectos de campo, fiscalização de obras e deslocações em terreno exigente com tracção 4x4.',
-    image: suvPickupImg,
-    imagePosition: 'left center',
+    image: REAL_PHOTOS.pickupHiluxLegend,
+    imagePosition: 'center center',
   },
   {
-    id: 'pickup-simples',
-    title: 'Pick-up 4x4 Cabine Simples',
+    id: 'pickup-mazda',
+    title: 'Pick-up 4x4 Mazda BT-50',
     category: 'Pick-ups',
     subtitle: 'Apoio logístico e caixa de carga',
     description:
-      'Vocacionada para transporte ágil de ferramentas, materiais e abastecimento ligeiro em frentes de trabalho urbanas ou rurais.',
-    image: suvPickupImg,
-    imagePosition: '20% center',
+      'Vocacionada para transporte ágil de ferramentas, materiais e equipas em frentes de trabalho urbanas ou rurais.',
+    image: REAL_PHOTOS.pickupMazdaBt50,
+    imagePosition: 'center center',
   },
   {
     id: 'ligeiro-corporativo',
-    title: 'Viaturas Ligeiras Executivas',
+    title: 'Mercedes-Benz Classe C (Executivo)',
     category: 'Ligeiros',
     subtitle: 'Mobilidade urbana e empresarial',
     description:
-      'Opções compactas e sedans para deslocações diárias de quadros, reuniões na cidade e apoio a eventos corporativos.',
-    artwork: 'sedan',
+      'Sedans executivos para deslocações diárias de quadros, reuniões na cidade e apoio a eventos corporativos.',
+    image: REAL_PHOTOS.mercedesClasseC,
+    imagePosition: 'center center',
   },
 ];
 
