@@ -14,6 +14,7 @@ export const MTSL_CONTACT = {
 };
 
 const FLEET_BASE = `${import.meta.env.BASE_URL}fleet/`;
+export const CATALOG_PDF_URL = `${import.meta.env.BASE_URL}catalogo-mtsl.pdf`;
 
 export const REAL_PHOTOS = {
   // Batch 1 (trucks & machinery)
@@ -35,6 +36,7 @@ export const REAL_PHOTOS = {
   gruaLiebherr: `${FLEET_BASE}grua-liebherr.jpg`,
   // Batch 2 (enhanced real fleet & machinery photos)
   coasterFrota: `${FLEET_BASE}coaster-frota.jpg`,
+  coasterIndividual: `${FLEET_BASE}coaster-individual.jpg`,
   autocarroClumber: `${FLEET_BASE}autocarro-clumber.jpg`,
   autocarroInterprovincial: `${FLEET_BASE}autocarro-interprovincial.jpg`,
   autocarroMarcopolo: `${FLEET_BASE}autocarro-marcopolo.jpg`,
@@ -44,19 +46,24 @@ export const REAL_PHOTOS = {
   suvLandCruiser300: `${FLEET_BASE}suv-land-cruiser-300.jpg`,
   suvPradoPreto: `${FLEET_BASE}suv-prado-preto.jpg`,
   suvLandCruiserPrata: `${FLEET_BASE}suv-land-cruiser-prata.jpg`,
+  suvLandCruiserPrataTraseira: `${FLEET_BASE}suv-land-cruiser-prata-traseira.jpg`,
   pickupHiluxLegend: `${FLEET_BASE}pickup-hilux-legend.jpg`,
   pickupMazdaBt50: `${FLEET_BASE}pickup-mazda-bt50.jpg`,
   mercedesClasseC: `${FLEET_BASE}mercedes-classe-c.jpg`,
   mercedesClasseE: `${FLEET_BASE}mercedes-classe-e.jpg`,
   limousineEventos: `${FLEET_BASE}limousine-eventos.jpg`,
+  limousineFrente: `${FLEET_BASE}limousine-frente.jpg`,
   mercedesEventos: `${FLEET_BASE}mercedes-eventos.jpg`,
   escavadorasXcmgLado: `${FLEET_BASE}escavadoras-xcmg-lado.jpg`,
+  escavadorasXcmgFrente: `${FLEET_BASE}escavadoras-xcmg-frente.jpg`,
   retroescavadoraXcmg: `${FLEET_BASE}retroescavadora-xcmg.jpg`,
   cilindroXcmg: `${FLEET_BASE}cilindro-xcmg.jpg`,
+  cilindroXcmgSolo: `${FLEET_BASE}cilindro-xcmg-solo.jpg`,
   shacmanM440: `${FLEET_BASE}shacman-m440.jpg`,
   reboqueLowbed: `${FLEET_BASE}reboque-lowbed.jpg`,
   tractorYto: `${FLEET_BASE}tractor-yto.jpg`,
   empilhadoresDoosan: `${FLEET_BASE}empilhadores-doosan.jpg`,
+  empilhadorUtilev: `${FLEET_BASE}empilhador-utilev.jpg`,
 };
 
 export const MEDIA_ASSETS = {

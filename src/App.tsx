@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Download, Maximize2, MessageCircle, WifiOff } from 'lucide-react';
+import { ArrowRight, BookOpen, Download, Maximize2, MessageCircle, WifiOff } from 'lucide-react';
 import {
+  CATALOG_PDF_URL,
   MEDIA_ASSETS,
   MTSL_CONTACT,
   type FleetCategory,
@@ -13,6 +14,8 @@ import {
 } from './data/translations';
 import { usePWAInstall } from './hooks/usePWAInstall';
 import { BrandMark } from './components/BrandMark';
+import { CatalogReaderModal } from './components/CatalogReaderModal';
+import { CatalogSection } from './components/CatalogSection';
 import { ContactSection } from './components/ContactSection';
 import { EquipmentArtwork } from './components/EquipmentArtwork';
 import { Header } from './components/Header';
@@ -50,6 +53,7 @@ export default function App() {
   } | null>(null);
   const [quotePrefill, setQuotePrefill] = useState<QuotePrefill | null>(null);
   const [installModalOpen, setInstallModalOpen] = useState(false);
+  const [catalogModalOpen, setCatalogModalOpen] = useState(false);
   const [isOnline, setIsOnline] = useState<boolean>(
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
@@ -192,6 +196,15 @@ export default function App() {
                   {t.hero.whatsappCta}
                 </a>
 
+                <button
+                  type="button"
+                  onClick={() => setCatalogModalOpen(true)}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-white/35 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/15 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  {t.catalog.readOnlineBtn}
+                </button>
+
                 {!pwa.isInstalled && (
                   <button
                     type="button"
@@ -240,7 +253,7 @@ export default function App() {
                   <img
                     src={MEDIA_ASSETS.suvPickup}
                     alt={t.about.imageAlt}
-                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="aspect-[4/3] h-full w-full object-cover"
                   />
@@ -428,7 +441,8 @@ export default function App() {
                       <img
                         src={item.image}
                         alt={item.title}
-                        loading="lazy"
+                        loading={idx < 8 ? 'eager' : 'lazy'}
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         style={{ objectPosition: item.imagePosition ?? 'center center' }}
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -490,7 +504,8 @@ export default function App() {
                       <img
                         src={item.image}
                         alt={item.title}
-                        loading="lazy"
+                        loading={idx < 6 ? 'eager' : 'lazy'}
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         style={{ objectPosition: item.imagePosition ?? 'center center' }}
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -547,6 +562,9 @@ export default function App() {
         {/* 10. TABELA DE PREÇOS */}
         <PricingSection t={t.pricing} onSelectVehicleForQuote={handleSelectPriceVehicle} />
 
+        {/* 10B. CATÁLOGO PDF */}
+        <CatalogSection t={t.catalog} onOpenReader={() => setCatalogModalOpen(true)} />
+
         {/* 11. FORMULÁRIO DE COTAÇÃO */}
         <QuoteFormSection t={t.quote} prefill={quotePrefill} />
 
@@ -590,6 +608,15 @@ export default function App() {
                 <li>
                   <a href="#cotacao" className="hover:text-white transition-colors">
                     {t.ctaQuote}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={CATALOG_PDF_URL}
+                    download="Catalogo-MTSL.pdf"
+                    className="hover:text-white transition-colors"
+                  >
+                    {t.catalog.downloadPdfBtn}
                   </a>
                 </li>
               </ul>
@@ -678,6 +705,13 @@ export default function App() {
         labels={t.lightbox}
         quoteLabel={t.ctaQuote}
         categoryLabelMap={lightboxState?.categoryMap}
+      />
+
+      {/* Interactive Catalog Reader & PDF Preview Modal */}
+      <CatalogReaderModal
+        open={catalogModalOpen}
+        onClose={() => setCatalogModalOpen(false)}
+        t={t}
       />
 
       {/* PWA Install Modal (Android / iOS / Windows) */}

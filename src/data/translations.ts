@@ -215,6 +215,35 @@ export interface TranslationContent {
     closeBtn: string;
     openGuideBtn: string;
   };
+  catalog: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    coverBadge: string;
+    coverSubtitle: string;
+    fileInfo: string;
+    highlights: string[];
+    readOnlineBtn: string;
+    downloadPdfBtn: string;
+    tabVisual: string;
+    tabPdf: string;
+    openNewTabBtn: string;
+    prevPage: string;
+    nextPage: string;
+    closeBtn: string;
+    pageLabel: string;
+    pdfFallbackText: string;
+    slideCoverNote: string;
+    slideAboutTitle: string;
+    slideServicesTransportTitle: string;
+    slideServicesCleaningTitle: string;
+    slideFleetPassengerTitle: string;
+    slideFleetExecutiveTitle: string;
+    slideMachineryTitle: string;
+    slidePricingTitle: string;
+    slideContactsTitle: string;
+    whatsappBtn: string;
+  };
   offlineNotice: string;
 }
 
@@ -780,6 +809,36 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           image: REAL_PHOTOS.compactadorResiduos,
           imagePosition: 'center center',
         },
+        {
+          id: 'empilhador-utilev',
+          title: 'Empilhador Industrial (UTILEV)',
+          category: 'Armazém e logística',
+          subtitle: 'Manuseamento ágil de carga',
+          description:
+            'Empilhador versátil para operações contínuas de carga, descarga e organização de stock em estaleiros e armazéns.',
+          image: REAL_PHOTOS.empilhadorUtilev,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'escavadora-frente',
+          title: 'Escavadoras Hidráulicas (Vista Frontal)',
+          category: 'Movimentação de terras',
+          subtitle: 'Duas unidades XCMG XE215C',
+          description:
+            'Capacidade reforçada com múltiplas escavadoras operacionais para obras civis, drenagens e frentes mineiras.',
+          image: REAL_PHOTOS.escavadorasXcmgFrente,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'cilindro-solo',
+          title: 'Cilindro Compactador (XCMG XS203J)',
+          category: 'Pavimentação e estradas',
+          subtitle: 'Compactação de solos e sub-bases',
+          description:
+            'Rolo vibratório de elevada força para preparação uniforme de plataformas logísticas, acessos e estradas.',
+          image: REAL_PHOTOS.cilindroXcmgSolo,
+          imagePosition: 'center center',
+        },
       ],
     },
     commitment: {
@@ -1002,6 +1061,42 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       ],
       closeBtn: 'Fechar',
       openGuideBtn: 'Ver como instalar',
+    },
+    catalog: {
+      kicker: 'Catálogo comercial',
+      title: 'Catálogo da frota e serviços em PDF',
+      subtitle:
+        'Consulte a brochura completa com fotografias reais da nossa frota e maquinaria, serviços de limpeza e manutenção, preços de referência em Meticais e contactos directos.',
+      coverBadge: 'Edição 2026',
+      coverSubtitle: 'Frota, Maquinaria, Serviços e Preços (MT)',
+      fileInfo: 'PDF · A4 · 10 págs.',
+      highlights: [
+        'Perfil institucional e valores',
+        'Frota executiva, passageiros e carga',
+        'Maquinaria de obras e mineração',
+        'Tabela indicativa em Meticais (MT)',
+      ],
+      readOnlineBtn: 'Ler na Plataforma',
+      downloadPdfBtn: 'Baixar Catálogo (PDF)',
+      tabVisual: 'Leitor Visual',
+      tabPdf: 'Pré-visualizar PDF',
+      openNewTabBtn: 'Abrir PDF',
+      prevPage: 'Anterior',
+      nextPage: 'Seguinte',
+      closeBtn: 'Fechar catálogo',
+      pageLabel: 'Página',
+      pdfFallbackText:
+        'O seu navegador não suporta a pré-visualização incorporada de PDF. Pode abrir num novo separador ou baixar o ficheiro directamente.',
+      slideCoverNote: 'Consulte o catálogo completo online ou descarregue o PDF para partilhar com a sua equipa.',
+      slideAboutTitle: 'Sobre a MTSL e os Nossos Valores',
+      slideServicesTransportTitle: 'Serviços de Transporte e Aluguer',
+      slideServicesCleaningTitle: 'Limpeza, Higiene e Manutenção de Edifícios',
+      slideFleetPassengerTitle: 'Frota de Passageiros: Autocarros e Minibus',
+      slideFleetExecutiveTitle: 'Frota Executiva: SUV, Pick-ups e Eventos',
+      slideMachineryTitle: 'Maquinaria Pesada e Logística Rodoviária',
+      slidePricingTitle: 'Preços de Referência (Meticais)',
+      slideContactsTitle: 'Contactos e Pedido de Cotação',
+      whatsappBtn: 'Falar no WhatsApp',
     },
     offlineNotice: 'Modo offline — a mostrar dados guardados no dispositivo.',
   },
@@ -1567,6 +1662,36 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           image: REAL_PHOTOS.compactadorResiduos,
           imagePosition: 'center center',
         },
+        {
+          id: 'empilhador-utilev',
+          title: 'Industrial Forklift (UTILEV)',
+          category: 'Warehouse & logistics',
+          subtitle: 'Agile cargo handling',
+          description:
+            'Versatile forklift for continuous loading, unloading and pallet handling in yards and warehouses.',
+          image: REAL_PHOTOS.empilhadorUtilev,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'escavadora-frente',
+          title: 'Hydraulic Excavators (Front View)',
+          category: 'Earthmoving',
+          subtitle: 'Two XCMG XE215C units',
+          description:
+            'Reinforced operational capacity with multiple excavators ready for civil works, drainage and mining sites.',
+          image: REAL_PHOTOS.escavadorasXcmgFrente,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'cilindro-solo',
+          title: 'Soil Compactor Roller (XCMG XS203J)',
+          category: 'Paving & roads',
+          subtitle: 'Sub-base & earth compaction',
+          description:
+            'Heavy-duty vibratory roller for uniform preparation of logistics yards, access tracks and roads.',
+          image: REAL_PHOTOS.cilindroXcmgSolo,
+          imagePosition: 'center center',
+        },
       ],
     },
     commitment: {
@@ -1788,6 +1913,42 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       ],
       closeBtn: 'Close',
       openGuideBtn: 'How to install',
+    },
+    catalog: {
+      kicker: 'Commercial catalog',
+      title: 'Fleet & services catalog (PDF)',
+      subtitle:
+        'Browse our complete brochure featuring real fleet and machinery photography, cleaning and maintenance services, indicative Meticais pricing and direct contacts.',
+      coverBadge: '2026 Edition',
+      coverSubtitle: 'Fleet, Machinery, Services & Rates (MT)',
+      fileInfo: 'PDF · A4 · 10 pages',
+      highlights: [
+        'Company profile & core values',
+        'Executive, passenger & cargo fleet',
+        'Construction & mining machinery',
+        'Reference rates in Meticais (MT)',
+      ],
+      readOnlineBtn: 'Read on Platform',
+      downloadPdfBtn: 'Download Catalog (PDF)',
+      tabVisual: 'Visual Reader',
+      tabPdf: 'PDF Preview',
+      openNewTabBtn: 'Open PDF',
+      prevPage: 'Previous',
+      nextPage: 'Next',
+      closeBtn: 'Close catalog',
+      pageLabel: 'Page',
+      pdfFallbackText:
+        'Your browser does not support embedded PDF preview. You can open it in a new tab or download the file directly.',
+      slideCoverNote: 'Browse the full catalog online or download the PDF to share with your team.',
+      slideAboutTitle: 'About MTSL & Our Values',
+      slideServicesTransportTitle: 'Transport & Rental Services',
+      slideServicesCleaningTitle: 'Cleaning, Hygiene & Building Maintenance',
+      slideFleetPassengerTitle: 'Passenger Fleet: Buses & Minibuses',
+      slideFleetExecutiveTitle: 'Executive Fleet: SUVs, Pick-ups & Events',
+      slideMachineryTitle: 'Heavy Machinery & Road Logistics',
+      slidePricingTitle: 'Reference Rates (Meticais)',
+      slideContactsTitle: 'Contacts & Quote Requests',
+      whatsappBtn: 'Chat on WhatsApp',
     },
     offlineNotice: 'Offline mode — showing cached content on this device.',
   },
@@ -2353,6 +2514,36 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           image: REAL_PHOTOS.compactadorResiduos,
           imagePosition: 'center center',
         },
+        {
+          id: 'empilhador-utilev',
+          title: 'Chariot Élévateur Industriel (UTILEV)',
+          category: 'Entrepôt & logistique',
+          subtitle: 'Manutention agile de palettes',
+          description:
+            'Chariot polyvalent pour le chargement, le déchargement et la gestion continue des stocks en entrepôt.',
+          image: REAL_PHOTOS.empilhadorUtilev,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'escavadora-frente',
+          title: 'Pelles Hydrauliques (Vue Frontale)',
+          category: 'Terrassement',
+          subtitle: 'Deux unités XCMG XE215C',
+          description:
+            'Capacité renforcée avec plusieurs pelles opérationnelles pour les chantiers civils, drainages et mines.',
+          image: REAL_PHOTOS.escavadorasXcmgFrente,
+          imagePosition: 'center center',
+        },
+        {
+          id: 'cilindro-solo',
+          title: 'Rouleau Compacteur (XCMG XS203J)',
+          category: 'Voirie & pavage',
+          subtitle: 'Compactage des sols et sous-couches',
+          description:
+            'Compacteur vibrant de grande puissance pour la préparation uniforme des plateformes et routes.',
+          image: REAL_PHOTOS.cilindroXcmgSolo,
+          imagePosition: 'center center',
+        },
       ],
     },
     commitment: {
@@ -2574,6 +2765,42 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       ],
       closeBtn: 'Fermer',
       openGuideBtn: 'Comment installer',
+    },
+    catalog: {
+      kicker: 'Catalogue commercial',
+      title: 'Catalogue flotte et services en PDF',
+      subtitle:
+        'Consultez notre brochure complète avec des photos réelles de la flotte et des engins, nos services de nettoyage et maintenance, les tarifs en Meticais et nos contacts directs.',
+      coverBadge: 'Édition 2026',
+      coverSubtitle: 'Flotte, Engins, Services et Tarifs (MT)',
+      fileInfo: 'PDF · A4 · 10 pages',
+      highlights: [
+        'Présentation et valeurs',
+        'Flotte exécutive, passagers et fret',
+        'Engins de chantier et mines',
+        'Grille indicative en Meticais (MT)',
+      ],
+      readOnlineBtn: 'Lire sur la Plateforme',
+      downloadPdfBtn: 'Télécharger le PDF',
+      tabVisual: 'Lecteur Visuel',
+      tabPdf: 'Aperçu PDF',
+      openNewTabBtn: 'Ouvrir le PDF',
+      prevPage: 'Précédent',
+      nextPage: 'Suivant',
+      closeBtn: 'Fermer le catalogue',
+      pageLabel: 'Page',
+      pdfFallbackText:
+        'Votre navigateur ne prend pas en charge l’aperçu PDF intégré. Vous pouvez l’ouvrir dans un nouvel onglet ou télécharger le fichier directement.',
+      slideCoverNote: 'Feuilletez le catalogue en ligne ou téléchargez le PDF pour le partager avec votre équipe.',
+      slideAboutTitle: 'À propos de MTSL et nos Valeurs',
+      slideServicesTransportTitle: 'Services de Transport et Location',
+      slideServicesCleaningTitle: 'Nettoyage, Hygiène et Maintenance',
+      slideFleetPassengerTitle: 'Flotte Passagers : Bus et Minibus',
+      slideFleetExecutiveTitle: 'Flotte Exécutive : SUV, Pick-up et Événements',
+      slideMachineryTitle: 'Engins Lourds et Logistique Routière',
+      slidePricingTitle: 'Tarifs de Référence (Meticais)',
+      slideContactsTitle: 'Contacts et Demande de Devis',
+      whatsappBtn: 'Discuter sur WhatsApp',
     },
     offlineNotice: 'Mode hors ligne — affichage du contenu enregistré.',
   },
